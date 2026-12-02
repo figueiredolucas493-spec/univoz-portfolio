@@ -1,0 +1,172 @@
+openapi: 3.1.0
+info:
+  title: UniVoz API
+  version: 0.1.0
+servers:
+  - url: /api
+security:
+  - session: []
+paths:
+  /health:
+    get:
+      security: []
+      responses:
+        '200': { description: PostgreSQL respondeu }
+        '503': { description: Banco indisponível }
+  /auth/login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [institution, identifier, password]
+              properties:
+                institution: { type: string }
+                identifier: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200': { description: Sessão emitida no cabeçalho Set-Cookie }
+        '401': { description: Credenciais inválidas }
+        '429': { description: Limite de tentativas }
+  /auth/me:
+    get:
+      responses:
+        '200': { description: Identidade e vínculo verificados }
+        '401': { description: Sessão ausente ou expirada }
+  /reference:
+    get:
+      responses:
+        '200': { description: Catálogos e responsáveis do escopo autorizado }
+  /dashboard:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/from'
+        - $ref: '#/components/parameters/to'
+        - $ref: '#/components/parameters/campus'
+      responses:
+        '200': { description: Indicadores, evolução, distribuições e fila }
+        '422': { description: Período ou filtro inválido }
+  /demands:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/from'
+        - $ref: '#/components/parameters/to'
+        - $ref: '#/components/parameters/campus'
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200': { description: Registros paginados do escopo autorizado }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Submission' }
+      responses:
+        '201': { description: Rascunho armazenado ou protocolo criado }
+        '409': { description: Chave de envio reutilizada com outro conteúdo }
+        '422': { description: Campos inválidos }
+  /demands/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      responses:
+        '200': { description: Detalhe, histórico e conversas autorizadas }
+        '404': { description: Demanda indisponível no escopo }
+    patch:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Submission' }
+      responses:
+        '200': { description: Rascunho atualizado ou protocolo criado }
+        '409': { description: Versão desatualizada ou chave incompatível }
+  /demands/{id}/treatment:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    patch:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                status: { type: string, enum: [received, triage, handling, waiting, forwarded, done, reopened, cancelled] }
+                priority: { type: string, enum: [low, normal, high, critical] }
+                assignee_id: { type: [string, 'null'], format: uuid }
+                reason: { type: string, maxLength: 500 }
+                response: { type: string, maxLength: 3000 }
+                note: { type: string, maxLength: 3000 }
+      responses:
+        '200': { description: Atendimento atualizado }
+        '403': { description: Operação indisponível para o perfil }
+        '409': { description: Versão desatualizada }
+        '422': { description: Transição ou dados inválidos }
+  /reports/{format}:
+    parameters:
+      - name: format
+        in: path
+        required: true
+        schema: { type: string, enum: [csv, xlsx, pdf] }
+    get:
+      responses:
+        '200': { description: Arquivo do recorte autorizado }
+        '403': { description: Perfil sem permissão }
+        '422': { description: Filtros inválidos ou limite de exportação excedido }
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: univoz_session
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    from:
+      name: from
+      in: query
+      description: Primeiro dia do período em America/Fortaleza.
+      schema: { type: string, format: date }
+    to:
+      name: to
+      in: query
+      description: Último dia do período em America/Fortaleza.
+      schema: { type: string, format: date }
+    campus:
+      name: campus
+      in: query
+      schema: { type: string, format: uuid }
+  schemas:
+    Submission:
+      type: object
+      required: [key, submit, form]
+      properties:
+        key: { type: string, format: uuid }
+        submit: { type: boolean }
+        version: { type: integer, minimum: 1 }
+        form:
+          type: object
+          required: [kind, campus_id, subject, description]
+          properties:
+            kind: { type: string, enum: [complaint, request, suggestion, praise] }
+            campus_id: { type: string, format: uuid }
+            category_id: { type: [string, 'null'], format: uuid }
+            subcategory_id: { type: [string, 'null'], format: uuid }
+            unit_id: { type: [string, 'null'], format: uuid }
+            subject: { type: string, maxLength: 120 }
+            description: { type: string, maxLength: 2000 }
+            location: { type: string, maxLength: 160 }
+            answers:
+              type: object
+              additionalProperties: { type: string, maxLength: 500 }

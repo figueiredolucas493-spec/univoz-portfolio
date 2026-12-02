@@ -1,0 +1,35 @@
+{
+  "node": "v24.22.3",
+  "pg": "17.12",
+  "available_cpus": 2,
+  "profile": "90% listagem e 10% painel; chamadas in-process ao handler; sessões sintéticas do mesmo perfil",
+  "results": [
+    {
+      "concurrent": 100,
+      "records": 145,
+      "duration_ms": 620,
+      "requests_per_second": 161.3,
+      "p50_ms": 383,
+      "p95_ms": 568,
+      "errors": 0
+    },
+    {
+      "concurrent": 500,
+      "records": 645,
+      "duration_ms": 2529,
+      "requests_per_second": 197.7,
+      "p50_ms": 1501,
+      "p95_ms": 2408,
+      "errors": 0
+    },
+    {
+      "concurrent": 1000,
+      "records": 1645,
+      "duration_ms": 7422,
+      "requests_per_second": 134.7,
+      "p50_ms": 4084,
+      "p95_ms": 7062,
+      "errors": 0
+    }
+  ]
+}
