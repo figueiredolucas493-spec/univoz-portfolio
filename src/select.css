@@ -1,0 +1,58 @@
+select {
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+select:not(:disabled):hover {
+  border-color: var(--focus);
+  background-color: var(--hover);
+}
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+select:disabled {
+  cursor: default;
+  background-color: var(--raised);
+}
+
+/* Keep the native picker on browsers without customizable selects. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  select, select::picker(select) { appearance: base-select; }
+  select {
+    align-items: center;
+    gap: .55rem;
+    background-image: none;
+    padding-inline-end: .65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  select::picker-icon { color: var(--muted); transition: rotate 150ms ease; }
+  select:open { border-color: var(--focus); box-shadow: 0 0 0 3px var(--focus-halo); }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) {
+    margin-block: 4px;
+    max-block-size: min(19rem, 62dvh);
+    padding: .27rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--control-line);
+    border-radius: 9px;
+    box-shadow: var(--elevated);
+    opacity: 0;
+    translate: 0 -3px;
+    transition: opacity 130ms ease, translate 130ms ease, display 130ms allow-discrete, overlay 130ms allow-discrete;
+  }
+  select:open::picker(select) { opacity: 1; translate: 0; }
+  @starting-style {
+    select:open::picker(select) { opacity: 0; translate: 0 -3px; }
+  }
+  select option { border-radius: 5px; color: var(--ink); padding: .58rem .65rem; min-block-size: 2.2rem; white-space: normal; }
+  select option:checked { background: var(--selected); color: var(--link); font-weight: 700; }
+  select option:hover, select option:focus-visible { background: var(--hover); color: var(--ink); }
+  select option::checkmark { order: 1; margin-inline-start: auto; color: var(--link); }
+  select option:disabled { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    select::picker(select), select::picker-icon { transition: none; }
+    select::picker(select) { translate: none; }
+  }
+}

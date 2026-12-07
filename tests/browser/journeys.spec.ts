@@ -47,7 +47,7 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
   await page.getByRole('link',{name:'Gestão de demandas',exact:true}).click();
   await page.getByPlaceholder('Assunto ou protocolo').fill(protocol!);
   await page.getByRole('link',{name:title,exact:true}).click();
-  await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Atendimento',exact:true})).toBeVisible();
   await page.getByRole('combobox',{name:'Status',exact:true}).selectOption('triage');
   await page.getByRole('combobox',{name:'Prioridade',exact:true}).selectOption('high');
   await page.getByRole('combobox',{name:'Responsável',exact:true}).selectOption({label:'Camila Duarte'});

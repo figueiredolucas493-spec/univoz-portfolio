@@ -79,7 +79,7 @@ export function DemandTable({ rows,staff=false }:{rows:DemandRow[];staff?:boolea
   return <div className="table-wrap"><table className="data-table demands-table">
     <thead><tr><th>Demanda</th>{staff && <th>Campus</th>}<th>Categoria</th><th>Status</th><th>Atualização</th><th><span className="sr-only">Ações</span></th></tr></thead>
     <tbody>{rows.map(row => <tr key={row.id}><td><Link className="row-title" to={row.status==='draft'?'/nova/'+row.id:'/demandas/'+row.id}>{row.subject || 'Rascunho sem assunto'}</Link><small>{row.protocol || 'Rascunho'}</small></td>
-    {staff && <td>{row.campus}</td>}<td>{row.category ?? '—'}</td><td><StatusBadge status={row.status}/></td><td className="nowrap">{formatDate(row.updated_at,true)}</td>
+    {staff && <td>{row.campus}</td>}<td>{row.category ?? '—'}</td><td><StatusBadge status={row.status}/></td><td className="table-date">{formatDate(row.updated_at,true)}</td>
     <td><Link className="icon-button row-action" aria-label={'Abrir '+(row.protocol??row.subject??'rascunho')} to={row.status==='draft'?'/nova/'+row.id:'/demandas/'+row.id}><ChevronRight size={18}/></Link></td></tr>)}</tbody>
   </table></div>;
 }
@@ -91,7 +91,7 @@ export function QuickHelp() {
   return <Panel title="Antes de registrar" className="help-panel" action={<CircleHelp size={22} className="ink-blue"/>}><div className="help-list">
     <div><span className="soft-icon"><MessageSquare size={18}/></span><span><strong>Descreva o que aconteceu</strong><small>Inclua datas e detalhes que ajudem a entender a situação.</small></span></div>
     <div><span className="soft-icon"><Building2 size={18}/></span><span><strong>Indique o local</strong><small>Informe o prédio, a sala ou o serviço envolvido.</small></span></div>
-    <div><span className="soft-icon"><LayoutList size={18}/></span><span><strong>Acompanhe o protocolo</strong><small>Veja as respostas e atualizações em Minhas demandas.</small></span></div>
+    <div><span className="soft-icon"><LayoutList size={18}/></span><span><strong>Acompanhe o protocolo</strong><small>Veja as respostas na lista de demandas.</small></span></div>
   </div></Panel>;
 }
 

@@ -39,3 +39,5 @@ São 100, 500 e 1.000 requisições concorrentes via API em processo com sessõe
 ## Registros da auditoria
 
 Os resultados, a cobertura e os limites de teste estão em [AUDIT_REPORT.md](AUDIT_REPORT.md). A restauração foi exercitada localmente com `pg_dump -Fc` e `pg_restore --exit-on-error` em outro banco descartável. A plataforma ainda requer homologação de recuperação no provedor de produção.
+
+Na revisão 0.2, os testes de aparência exercitam os dois temas, a persistência da seleção, o seletor por teclado, o alinhamento responsivo e as regras automatizadas de acessibilidade. Para incluir a jornada do tenant de apresentação, carregue a base conforme [APRESENTACAO.md](APRESENTACAO.md) e execute o Playwright na mesma sessão que tem `UNI_PRESENTATION_PASSWORD` definida.
