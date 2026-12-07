@@ -47,4 +47,4 @@ Preencha **Instituição** com `uepb-apresentacao-demo` e use a senha escolhida 
 
 A administração central pode combinar período, local, categoria e status. Use as barras de categoria para aplicar ou remover o filtro correspondente. Os perfis locais operam dentro de seus vínculos. O tema pode ser alternado na tela de acesso, na barra superior ou no perfil.
 
-As capturas atualizadas ficam em `docs/screenshots`. As imagens `12-apresentacao-claro.png` e `13-apresentacao-escuro.png` foram capturadas com a base carregada no PostgreSQL.
+Para registrar imagens atualizadas dos dois temas, rode as jornadas com `UNI_CAPTURE_SCREENSHOTS=1` depois de carregar a base de apresentação. [Como executar o Playwright](TESTING.md#navegador)

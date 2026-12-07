@@ -4,7 +4,7 @@ O UniVoz precisa de um servidor Node.js e um PostgreSQL. O servidor de publicaç
 
 ## Render Free
 
-O Blueprint do repositório configura um Web Service e um PostgreSQL 17, ambos com plano **Free**. O banco fica acessível pela rede interna e a aplicação recebe um endereço HTTPS. O banco gratuito expira em 30 dias. O serviço web adormece após 15 minutos sem tráfego e a primeira abertura pode levar cerca de um minuto. Abra o endereço antes da apresentação. [Limites do plano gratuito](https://render.com/docs/free) · [Regras de elegibilidade](https://render.com/terms)
+O Blueprint do repositório configura um Web Service e um PostgreSQL 17, ambos com plano **Free**. O banco fica acessível pela rede interna e a aplicação recebe um endereço HTTPS. O banco gratuito expira em 30 dias. O serviço web adormece após 15 minutos sem tráfego e a primeira abertura pode levar cerca de um minuto. Abra o endereço antes da apresentação. O Render exige idade mínima de 16 anos. O Codespaces é a opção para apresentar usando a conta do GitHub. [Limites do plano gratuito](https://render.com/docs/free) · [Regras de elegibilidade](https://render.com/terms)
 
 1. No Render, selecione **New → Blueprint** e conecte este repositório.
 2. Confirme o plano **Free** para o serviço e para o banco.

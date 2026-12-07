@@ -1,10 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect,test,type Page } from '@playwright/test';
+import { captureEvidence } from './evidence';
 
 const expectTheme = (page: Page, theme: 'light'|'dark') =>
   expect(page.locator('html')).toHaveAttribute('data-theme',theme);
-const screenshot = (page: Page, filename: string) =>
-  page.screenshot({path:'docs/screenshots/'+filename+'.png',animations:'disabled',fullPage:true});
 
 async function expectAccessible(page: Page) {
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
@@ -40,7 +39,7 @@ test('preferência de tema persiste do acesso ao perfil e seletor funciona pelo 
     await type.press('Space');
     await expect(page.locator('select:open')).toHaveCount(1);
     await expect(page.getByRole('option',{name:'Solicitação',exact:true})).toBeVisible();
-    await page.screenshot({path:'docs/screenshots/10-seletor-escuro.png'});
+    await captureEvidence(page,'10-seletor-escuro',{ fullPage:false });
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
   } else await type.press('ArrowDown');
@@ -48,7 +47,7 @@ test('preferência de tema persiste do acesso ao perfil e seletor funciona pelo 
   await page.setViewportSize({width:360,height:760});
   await containedText(page);
   await expectAccessible(page);
-  await screenshot(page,'11-formulario-escuro-mobile');
+  await captureEvidence(page,'11-formulario-escuro-mobile');
   await page.getByRole('button',{name:'Ativar tema claro'}).click();
   await expectTheme(page,'light');
   await expect(type).toHaveValue('request');
@@ -100,11 +99,11 @@ test('painel de apresentação abre os seis meses e filtra os oito campi e Sousa
   await expect(campus.locator('option')).toContainText(['Campus I','Campus II','Campus III','Campus IV','Campus V','Campus VI','Campus VII','Campus VIII','Unidade Acadêmica de Sousa']);
   await expect(page.getByRole('heading',{name:'Demandas por categoria'})).toBeVisible();
   await expectAccessible(page);
-  await screenshot(page,'12-apresentacao-claro');
+  await captureEvidence(page,'12-apresentacao-claro');
   await page.getByRole('button',{name:'Ativar tema escuro'}).click();
   await expectTheme(page,'dark');
   await expectAccessible(page);
-  await screenshot(page,'13-apresentacao-escuro');
+  await captureEvidence(page,'13-apresentacao-escuro');
   await campus.selectOption({label:'Campus VIII — Araruna'});
   await expect(page.locator('.stat').first()).not.toContainText('864');
   const categories=page.locator('.category-bars button');

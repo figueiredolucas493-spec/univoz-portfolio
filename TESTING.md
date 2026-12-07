@@ -13,7 +13,7 @@ npm test
 python3 scripts/reference_metrics.py
 ```
 
-`npm test` exige um banco de testes para rodar a suíte de integração. Os casos usam a API com PostgreSQL real, sem depender de arquivos de deploy. A entrega de e-mail é substituída apenas no teste por um transporte determinístico.
+`npm test` exige um banco de testes para rodar a suíte de integração. Os casos usam a API com PostgreSQL real, sem depender de arquivos de deploy. A entrega de e-mail é substituída apenas no teste por um transporte determinístico. Após a build, `npm run test:hosting` usa o mesmo banco descartável para testar a publicação em Node.js.
 
 ## Navegador
 
@@ -24,7 +24,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Em ambiente com Chrome/Chromium instalado, use `CHROMIUM_PATH` para selecionar o executável. O Playwright inicia e encerra seu próprio servidor. As capturas das jornadas ficam em `docs/screenshots/`.
+Em ambiente com Chrome/Chromium instalado, use `CHROMIUM_PATH` para selecionar o executável. O Playwright inicia e encerra seu próprio servidor. Para gerar capturas em `docs/screenshots/`, defina `UNI_CAPTURE_SCREENSHOTS=1` ao executar as jornadas.
 
 ## Carga
 
