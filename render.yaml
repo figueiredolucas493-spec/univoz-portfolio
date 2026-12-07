@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: univoz-apresentacao
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:demo
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.x
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: univoz-apresentacao-db
+          property: connectionString
+      - key: UNI_PRESENTATION_PASSWORD
+        sync: false
+
+databases:
+  - name: univoz-apresentacao-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+    ipAllowList: []

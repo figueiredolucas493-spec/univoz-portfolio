@@ -47,7 +47,8 @@ export function validId(value: string | undefined): string {
 }
 
 export function appOrigin() {
-  const configured = process.env.APP_ORIGIN;
+  const renderOrigin = process.env.RENDER === 'true' ? process.env.RENDER_EXTERNAL_URL : undefined;
+  const configured = process.env.APP_ORIGIN || renderOrigin;
   if (!configured) {
     if (process.env.NETLIFY || process.env.NODE_ENV === 'production') throw new Error('APP_ORIGIN ausente');
     return 'http://localhost:3000';

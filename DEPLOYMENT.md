@@ -30,3 +30,7 @@ Faça a primeira implantação em um domínio de homologação com PostgreSQL pr
 Faça backup criptografado e confirme retenção, janela de perda e tempo de recuperação com a instituição. Exercite a restauração em banco descartável, reaplique as migrações pendentes, compare contagens e faça um teste de leitura por perfil. A frequência de backups e os objetivos de recuperação dependem da política institucional.
 
 Para a apresentação, a carga documentada em [APRESENTACAO.md](APRESENTACAO.md) cria uma organização de demonstração separada e os acessos de teste. Execute-a depois das migrações no banco que a implantação utiliza.
+
+## Publicação temporária para apresentação
+
+O repositório tem um Blueprint para Render Free e uma configuração para GitHub Codespaces. Ambos usam o mesmo servidor Node, com banco de demonstração isolado. [Passo a passo da publicação](docs/PUBLICACAO-DEMO.md)
