@@ -10,6 +10,14 @@ async function expectAccessible(page: Page) {
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
 }
 
+function relativeLuminance(rgb: string) {
+  const channels = rgb.match(/[\d.]+/g)!.slice(0, 3).map(value => {
+    const channel = Number(value) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+}
+
 async function containedText(page: Page) {
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await page.locator('h1').evaluate(node=>node.scrollWidth<=node.clientWidth+1)).toBe(true);
@@ -86,6 +94,7 @@ test('alinhamento das telas de gestão em ambos os temas',async ({page})=>{
 test('painel de apresentação abre os seis meses e filtra os oito campi e Sousa',async ({page})=>{
   const password=process.env.UNI_PRESENTATION_PASSWORD;
   test.skip(!password,'Execute o seed de apresentação e carregue UNI_PRESENTATION_PASSWORD para validar este tenant.');
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto('/');
   await page.getByLabel('Instituição',{exact:true}).fill('uepb-apresentacao-demo');
   await page.getByLabel('Matrícula ou e-mail institucional').fill('central@apresentacao.univoz.test');
@@ -100,7 +109,22 @@ test('painel de apresentação abre os seis meses e filtra os oito campi e Sousa
   await expect(page.getByRole('heading',{name:'Demandas por categoria'})).toBeVisible();
   await expectAccessible(page);
   await captureEvidence(page,'12-apresentacao-claro');
-  await page.getByRole('button',{name:'Ativar tema escuro'}).click();
+  const colours = await page.getByRole('button',{name:'Ativar tema escuro'}).evaluate(toggle => {
+    const controls = Array.from(document.querySelectorAll('.export summary, .filters-more, .filters select'));
+    // Read the light backgrounds before switching so the next read measures the change.
+    controls.forEach(control => getComputedStyle(control).backgroundColor);
+    (toggle as HTMLButtonElement).click();
+    return controls.map(control => {
+      const { color, backgroundColor } = getComputedStyle(control);
+      return { name: control.getAttribute('aria-label') || control.textContent?.trim(), color, backgroundColor };
+    });
+  });
+  expect(colours.length).toBeGreaterThanOrEqual(3);
+  for (const { name, color, backgroundColor } of colours) {
+    const levels = [relativeLuminance(color), relativeLuminance(backgroundColor)];
+    const ratio = (Math.max(...levels) + 0.05) / (Math.min(...levels) + 0.05);
+    expect(ratio, `Contraste durante a troca de tema: ${name}`).toBeGreaterThanOrEqual(4.5);
+  }
   await expectTheme(page,'dark');
   await expectAccessible(page);
   await captureEvidence(page,'13-apresentacao-escuro');

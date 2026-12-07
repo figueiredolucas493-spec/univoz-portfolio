@@ -1,5 +1,5 @@
 select {
-  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 select:not(:disabled):hover {
   border-color: var(--focus);
