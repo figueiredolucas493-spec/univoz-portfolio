@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { test } from 'node:test';
+import { setTimeout } from 'node:timers/promises';
+
+test('servidor de publicação entrega navegação, arquivos e sessão HTTPS', { timeout: 15_000 }, async () => {
+  const database = new URL(process.env.DATABASE_URL ?? '');
+  assert.ok(['127.0.0.1','localhost'].includes(database.hostname) && database.pathname==='/univoz_test',
+    'Os testes de hospedagem usam o banco descartável univoz_test.');
+  const origin = 'https://univoz-demo.onrender.com';
+  const local = 'http://127.0.0.1:4198';
+  const child = spawn(process.execPath, ['--import','tsx','server/production.ts'], {
+    env: { ...process.env, APP_ORIGIN:'', NODE_ENV:'production', PORT:'4198', RENDER:'true', RENDER_EXTERNAL_URL:origin },
+    stdio:'inherit',
+  });
+  const exit = once(child,'exit');
+  try {
+    let health: Response | undefined;
+    for (let tries=0; tries<60; tries++) {
+      try { health=await fetch(local+'/api/health'); break; } catch { await setTimeout(100); }
+    }
+    assert.equal(health?.status,200);
+    assert.deepEqual(await health!.json(),{status:'ok'});
+
+    const page = await fetch(local+'/demandas');
+    const html = await page.text();
+    assert.match(html, /<title>UniVoz/);
+    assert.ok(page.headers.has('content-security-policy'));
+    const assetPath = html.match(/src="(\/assets\/[^"]+\.js)"/)?.[1];
+    assert.ok(assetPath);
+    const asset = await fetch(local+assetPath,{method:'HEAD'});
+    assert.match(asset.headers.get('content-type') ?? '', /javascript/);
+    assert.match(asset.headers.get('cache-control') ?? '', /immutable/);
+    assert.equal((await fetch(local+'/assets/arquivo-inexistente.js')).status,404);
+
+    const login = await fetch(local+'/api/auth/login',{
+      method:'POST',
+      headers:{'content-type':'application/json',origin},
+      body:JSON.stringify({institution:'uepb-demo',identifier:'estudante@demo.univoz.test',password:'UniVoz.Demo.2026'}),
+    });
+    assert.equal(login.status,200);
+    const session=login.headers.get('set-cookie') ?? '';
+    assert.match(session,/\bHttpOnly\b/);
+    assert.match(session,/\bSecure\b/);
+    const profile = await fetch(local+'/api/auth/me',{headers:{cookie:session.split(';')[0]}});
+    assert.equal(profile.status,200);
+    assert.equal((await profile.json()).role,'student');
+  } finally {
+    child.kill('SIGTERM');
+    await exit;
+  }
+});

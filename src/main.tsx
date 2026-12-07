@@ -4,7 +4,10 @@ import { BrowserRouter,Link,NavLink,Navigate,Route,Routes,useLocation,useNavigat
 import { Bell,Building2,ClipboardList,Headphones,LayoutGrid,LogOut,Menu,Megaphone,Search,Settings,ShieldCheck,UserRound,X,Plus,BarChart3,LockKeyhole,Eye,EyeOff,GraduationCap,Users,Landmark } from 'lucide-react';
 import { admin, labels,type SessionUser,type Notification } from './domain';
 import { Alert,api,ApiError,Brand,errorText,Skeleton,useResource } from './ui';
+import { ThemeToggle } from './appearance';
+import './palette.css';
 import './styles.css';
+import './select.css';
 const Announcements=lazy(async()=>({default:(await import('./settings')).Announcements}));
 const Help=lazy(async()=>({default:(await import('./settings')).Help}));
 const Notifications=lazy(async()=>({default:(await import('./settings')).Notifications}));
@@ -61,14 +64,18 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
     finally { setBusy(false); }
   }
   return <main className="login">
-    <section className="login-story"><Brand/><div className="story-copy"><div className="story-pill"><Landmark size={16}/> Ouvidoria universitária</div>
-      <h1>Sua voz transforma a universidade.</h1><p>Registre demandas e acompanhe cada etapa do atendimento em um só lugar.</p></div>
-      <div className="story-footer"><span/> Escuta, acompanhamento e transparência</div>
+    <section className="login-story" aria-label="Sobre o UniVoz">
+      <Brand/>
+      <div className="story-copy">
+        <p className="story-title">Ouvidoria universitária</p>
+        <p>Registre uma demanda, consulte o protocolo e acompanhe as respostas da sua instituição.</p>
+      </div>
     </section>
-    <section className="login-side"><div className="mobile-brand"><Brand/></div><div className="login-card">
-      <span className="soft-icon login-icon"><LockKeyhole size={23}/></span>
-      <h2>{reset?'Redefinir senha':recover?'Recuperar senha':'Acesse sua conta'}</h2>
-      <p>{reset?'Escolha uma nova senha para o seu acesso.':recover?'Informe os dados vinculados à sua conta.':'Entre com o seu vínculo institucional para acessar o UniVoz.'}</p>
+    <section className="login-side">
+      <div className="login-tools"><div className="mobile-brand"><Brand/></div><ThemeToggle withLabel/></div>
+      <div className="login-card">
+      <h1>{reset?'Redefinir senha':recover?'Recuperar senha':'Acesse sua conta'}</h1>
+      <p>{reset?'Escolha uma nova senha para o seu acesso.':recover?'Informe os dados vinculados à sua conta.':'Use o código da instituição e sua matrícula ou e-mail.'}</p>
       {error && <Alert>{error}</Alert>}{expired && !error && <Alert>Sua sessão expirou. Entre novamente para continuar.</Alert>}{success && <Alert good>{success}</Alert>}
       <form className="login-form" onSubmit={submit} key={location.pathname}>
         {!reset && <><label>Instituição<div className="input-icon"><Landmark size={18}/><input name="institution" required placeholder="Ex.: uepb" autoCapitalize="none" autoComplete="organization" pattern="[A-Za-z0-9-]+" maxLength={60}/></div></label>
@@ -79,13 +86,12 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
         {(reset||recover) && <Link className="text-link" to="/login">Voltar para o acesso</Link>}
       </form>
       {!recover && !reset && config.data?.demo && <div className="demo-box"><div><strong>Explorar demonstração</strong><span>Ambiente de teste com dados sintéticos</span></div><div className="demo-roles">{demoRoles.map(({label,id,icon:Icon})=><button type="button" className="demo-role" disabled={busy} key={id} onClick={()=>void enter('uepb-demo',id+'@demo.univoz.test','UniVoz.Demo.2026')}><Icon size={15}/>{label}</button>)}</div></div>}
-      {!recover && !reset && <p className="login-lock"><ShieldCheck size={15}/> O seu perfil é identificado após o login.</p>}
-    </div><footer className="login-footer">UniVoz · Gestão universitária</footer></section>
+    </div></section>
   </main>;
 }
 
 function Shell({user,onLogout}:{user:SessionUser;onLogout:()=>Promise<void>}) {
-  const location=useLocation();const navigate=useNavigate();
+  const navigate=useNavigate();
   const [menu,setMenu]=useState(false);const [search,setSearch]=useState('');
   const [exitError,setExitError]=useState('');const [notificationVersion,setNotificationVersion]=useState(0);
   const notifications=useResource<Notification[]>('/notifications',notificationVersion);
@@ -100,8 +106,6 @@ function Shell({user,onLogout}:{user:SessionUser;onLogout:()=>Promise<void>}) {
     ...(user.role==='central_admin' ? [{to:'/administracao',icon:Settings,text:'Administração'},{to:'/auditoria',icon:ShieldCheck,text:'Auditoria'}] : []),
   ];
   const initials=user.name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('');
-  const current=nav.find(n=>n.to!=='/' && location.pathname.startsWith(n.to))?.text ??
-    (location.pathname==='/perfil'?'Meu perfil':location.pathname==='/ajuda'?'Central de ajuda':staff?'Visão geral':'Início');
   useEffect(()=>{
     const focus=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('global-search')?.focus();} if(e.key==='Escape')setMenu(false);};
     window.addEventListener('keydown',focus);return()=>window.removeEventListener('keydown',focus);
@@ -115,17 +119,18 @@ function Shell({user,onLogout}:{user:SessionUser;onLogout:()=>Promise<void>}) {
     {menu && <button aria-label="Fechar navegação" className="mobile-backdrop" onClick={()=>setMenu(false)}/>}
     <aside id="primary-sidebar" className={'sidebar '+(menu?'open':'')}>
       <div className="sidebar-brand"><Link to="/" aria-label="UniVoz, página inicial" onClick={()=>setMenu(false)}><Brand/></Link><button className="icon-button mobile-close" aria-label="Fechar menu" onClick={()=>setMenu(false)}><X size={20}/></button></div>
-      <div className="institution"><span className="soft-icon"><Landmark size={20}/></span><div><strong>{user.institution==='uepb-demo'?'UEPB':user.university}</strong><small>{user.campus ?? 'Rede universitária'}</small></div></div>
+      <div className="institution"><span className="soft-icon"><Landmark size={20}/></span><div><strong>{['uepb-demo','uepb-apresentacao-demo'].includes(user.institution)?'UEPB':user.university}</strong><small>{user.campus ?? 'Rede universitária'}</small></div></div>
       <nav aria-label="Navegação principal">{nav.map(({to,icon:Icon,text})=><NavLink end={to==='/'} key={to} to={to} onClick={()=>setMenu(false)}><Icon size={19}/><span>{text}</span>{to==='/notificacoes' && unread>0 && <i className="nav-count">{unread}</i>}</NavLink>)}</nav>
       <div className="sidebar-bottom"><NavLink to="/ajuda" onClick={()=>setMenu(false)}><Headphones size={19}/> Central de ajuda</NavLink><button className="sidebar-exit" onClick={()=>void exit()}><LogOut size={18}/> Sair</button></div>
     </aside>
     <div className="workspace">
-      <header className="topbar"><button className="icon-button mobile-menu" aria-label="Abrir menu" aria-expanded={menu} aria-controls="primary-sidebar" onClick={()=>setMenu(!menu)}><Menu size={22}/></button><span className="current-page">{current}</span>
+      <header className="topbar"><button className="icon-button mobile-menu" aria-label="Abrir menu" aria-expanded={menu} aria-controls="primary-sidebar" onClick={()=>setMenu(!menu)}><Menu size={22}/></button>
         <form className="top-search" role="search" onSubmit={e=>{e.preventDefault();navigate('/demandas'+(search.trim()?'?q='+encodeURIComponent(search.trim()):''));setMenu(false);}}>
           <Search size={18}/><input id="global-search" aria-label="Buscar por assunto ou protocolo" placeholder="Buscar demanda ou protocolo" value={search} maxLength={120} onChange={e=>setSearch(e.target.value)}/><kbd>Ctrl K</kbd>
         </form>
+        <ThemeToggle/>
         <NavLink to="/notificacoes" className="icon-button top-notice" aria-label={unread?'Notificações, '+unread+' não lidas':'Notificações'}><Bell size={21}/>{unread>0 && <span/>}</NavLink>
-        <NavLink to="/perfil" className="profile-link"><span className="avatar">{initials}</span><span><strong>{user.name}</strong><small>{labels.role[user.role]}</small></span></NavLink>
+        <NavLink to="/perfil" className="profile-link" aria-label="Meu perfil"><span className="avatar">{initials}</span><span><strong>{user.name}</strong><small>{labels.role[user.role]}</small></span></NavLink>
       </header>
       {user.institution.endsWith('-demo') && <div className="demo-banner"><span/> Ambiente de demonstração · Dados sintéticos</div>}
       <main id="main-content" className="content">

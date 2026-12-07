@@ -1,11 +1,21 @@
 name: UniVoz CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      UNI_PRESENTATION_PASSWORD: univoz-ci-synthetic-2026
     services:
       postgres:
         image: postgres:17-alpine
@@ -35,11 +45,13 @@ jobs:
           docker exec ${{ job.services.postgres.id }} createdb -U univoz univoz_test
           npm run db:migrate
           npm run db:seed
+          UNI_LOAD_PRESENTATION=1 npm run db:seed:presentation
           node --env-file=.env.test --import tsx scripts/migrate.ts
           node --env-file=.env.test --import tsx scripts/seed.ts
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - run: npm run test:hosting
       - run: python3 scripts/reference_metrics.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

@@ -62,7 +62,8 @@ export async function report(url: URL,user: SessionUser,format: string,correlati
   const active = Object.entries(f).filter(([k,v])=>v!==undefined&&!['sort','page','from','to','q'].includes(k));
   const filterLine = active.map(([k,v])=>k+'='+v).join(', ') || 'nenhum';
   const metric = (value:number|null, suffix='') => value===null?'Sem dados':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(value)+suffix;
-  const meta = [['Universidade',user.university],['Gerado em',generated],['Corte',stamp(data.generated_at)],['Período',period],['Filtros ativos',filterLine],
+  const demo = user.institution.endsWith('-demo') ? [['Ambiente','Demonstração — dados sintéticos']] : [];
+  const meta = [...demo,['Universidade',user.university],['Gerado em',generated],['Corte',stamp(data.generated_at)],['Período',period],['Filtros ativos',filterLine],
     ['Busca por assunto ou protocolo',f.q?'Aplicada':'Não aplicada'],['Registros',String(total)],['Abertas',String(data.open)],['Concluídas',String(data.completed)],['Atrasadas',String(data.overdue)],
     ['Resolução',metric(data.resolution_rate,'%')],['SLA',metric(data.sla_rate,'%')],['Primeira resposta',metric(data.mean_response_hours,' h')],
     ['Resolução média',metric(data.mean_resolution_hours,' h')],['Resolução mediana',metric(data.median_resolution_hours,' h')],

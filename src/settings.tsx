@@ -2,6 +2,7 @@ import { useState,type FormEvent } from 'react';
 import { Link,useSearchParams } from 'react-router-dom';
 import { Bell,Building2,Check,ChevronDown,ClipboardList,GraduationCap,LockKeyhole,Megaphone,Plus,Save,ShieldCheck,Users } from 'lucide-react';
 import { labels,roles,type Announcement,type Campus,type Category,type Notification,type ReferenceData,type Role,type SessionUser,type Unit } from './domain';
+import { ThemeOptions } from './appearance';
 import { Alert,Empty,Heading,Panel,Skeleton,api,errorText,formatDate,useResource } from './ui';
 
 export function Notifications({onRead}:{onRead:()=>void}) {
@@ -45,13 +46,13 @@ export function Profile({user}:{user:SessionUser}) {
     } catch(e) {setError(errorText(e));}
     finally {setBusy(false);}
   }
-  return <><Heading title="Meu perfil" description="Consulte seu vínculo e gerencie o acesso à conta."/><div className="dashboard-grid lower">
+  return <><Heading title="Meu perfil" description="Consulte seus dados, altere a senha ou escolha o tema."/><div className="dashboard-grid lower">
     <Panel title="Vínculo institucional" action={<GraduationCap className="ink-blue" size={24}/>}><dl className="facts detail-body">
       <div className="span-two"><dt>Nome</dt><dd>{user.name}</dd></div><div className="span-two"><dt>E-mail</dt><dd>{user.email}</dd></div><div className="span-two"><dt>Universidade</dt><dd>{user.university}</dd></div><div><dt>Perfil</dt><dd>{labels.role[user.role]}</dd></div><div><dt>Campus</dt><dd>{user.campus??'Administração central'}</dd></div>
     </dl></Panel>
-    <Panel title="Alterar senha" action={<LockKeyhole className="ink-blue" size={20}/>}><form className="workflow-form stack" onSubmit={update}>
+    <div className="detail-column"><Panel title="Aparência" subtitle="Sua escolha é salva neste navegador."><ThemeOptions/></Panel><Panel title="Alterar senha" action={<LockKeyhole className="ink-blue" size={20}/>}><form className="workflow-form stack" onSubmit={update}>
       {error&&<Alert>{error}</Alert>}<label>Senha atual<input type="password" name="current" required autoComplete="current-password" maxLength={128}/></label><label>Nova senha<input type="password" name="password" required minLength={12} maxLength={128} autoComplete="new-password"/><small>Use pelo menos 12 caracteres.</small></label><button className="button primary" disabled={busy}><Save size={17}/> Atualizar senha</button>
-    </form></Panel></div></>;
+    </form></Panel></div></div></>;
 }
 
 export function Help({user}:{user:SessionUser}) {

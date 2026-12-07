@@ -1,32 +1,16 @@
-# Estudo de caso | UniVoz
+# Estudo de caso do UniVoz
 
-## Contexto
+Estudantes e docentes precisam acompanhar manifestações registradas em diferentes unidades. A equipe de ouvidoria precisa encaminhar os casos e responder com prazo e histórico. O UniVoz modela esse fluxo em um projeto de portfólio com dados sintéticos.
 
-O projeto parte de uma necessidade plausível em instituições de ensino com vários campi. Estudantes e docentes precisam registrar manifestações e acompanhar respostas. A equipe de atendimento precisa encaminhar casos, manter o histórico e comparar prazos entre unidades. O cenário serviu de base para transformar uma demanda acadêmica em uma aplicação que pode ser executada e avaliada. Os exemplos são fictícios e a solução está apresentada como projeto de portfólio.
-
-## Como a demanda virou software
-
-1. **Mapeei os perfis e o fluxo.** Separei as responsabilidades de quem registra uma manifestação, de quem atende no campus e de quem administra a instituição. Modelei as etapas de registro, triagem, atendimento, conclusão e reabertura.
-2. **Modelei os dados e as regras.** Usei chaves compostas no PostgreSQL para preservar vínculos institucionais. Coloquei a autorização na API e tratei a persistência do protocolo e do histórico como uma transação.
-3. **Implementei e validei as jornadas.** Usei React e TypeScript na interface, API REST na mesma origem e Playwright para percorrer os fluxos dos perfis. Testes com PostgreSQL exercitam decisões que o navegador sozinho não consegue confirmar.
-4. **Preparei a entrega para revisão.** A documentação inclui inicialização local, migrações, exemplos, estratégia de testes e limites para uma implantação institucional.
-
-## Decisões que fazem diferença
-
-| Problema | Decisão | Evidência no código |
+| Situação | Decisão | Onde verificar |
 | --- | --- | --- |
-| Um reenvio pode duplicar a manifestação | Chave de idempotência guardada junto com o resultado do envio | [Atendimento](../server/demands.ts) e [testes de API](../tests/api.test.ts) |
-| Pessoas de campi diferentes têm escopos diferentes | Escopo aplicado às consultas com base na sessão | [Escopo de autorização](../server/scope.ts) |
-| Uma reabertura pode apagar a avaliação anterior | Vínculo da avaliação com o evento de conclusão de cada ciclo | [Modelo SQL](../db/001_initial.sql) |
-| Relatório e painel podem divergir | Recorte compartilhado e leitura consistente na exportação | [Indicadores](../server/analytics.ts) e [relatórios](../server/report.ts) |
-| Um filtro digitado pode interromper a abertura de um resultado | A lista aguarda a consulta correspondente ao texto informado | [Interface](../src/overview.tsx) e [jornada de regressão](../tests/browser/journeys.spec.ts) |
+| O cliente reenvia a mesma manifestação após uma falha de conexão. | A chave de idempotência guarda o resultado do envio na mesma transação. | [Atendimento](../server/demands.ts) e [testes de API](../tests/api.test.ts) |
+| Um administrador local atua em apenas alguns campi. | As consultas recebem o escopo derivado da sessão. | [Escopo de autorização](../server/scope.ts) |
+| Uma demanda pode ser concluída, reaberta e avaliada novamente. | A avaliação pertence ao evento de conclusão de cada ciclo. | [Modelo SQL](../db/001_initial.sql) |
+| O painel e o relatório precisam refletir o mesmo recorte. | A exportação reutiliza os filtros e lê os dados em uma transação consistente. | [Indicadores](../server/analytics.ts), [relatórios](../server/report.ts) e [cálculo de referência](../scripts/reference_metrics.py) |
+| A consulta por assunto leva tempo quando a pessoa digita. | A busca aguarda uma pausa e oculta resultados da consulta anterior enquanto carrega. | [Interface](../src/overview.tsx) e [jornadas](../tests/browser/journeys.spec.ts) |
+| A apresentação precisa funcionar em um servidor Node.js ou na Netlify. | Os adaptadores usam o mesmo núcleo da API. A suíte de publicação exercita o bundle Vite e uma sessão com origem HTTPS. | [Servidor Node.js](../server/production.ts), [função Netlify](../netlify/functions/api.ts) e [teste de publicação](../tests/hosting/production.test.ts) |
 
-## O que a demonstração permite avaliar
+Para reproduzir o cenário, use os perfis de estudante, docente e das administrações local e central. O banco de demonstração contém 864 demandas fictícias, mensagens, atribuições, prazos e avaliações ao longo de seis meses. [Roteiro de apresentação](../APRESENTACAO.md)
 
-É possível registrar uma manifestação, retomar um rascunho, seguir o protocolo até o atendimento e conferir a separação entre os perfis. Os painéis e relatórios permitem examinar volume, prazo, resolução e satisfação com o mesmo conjunto de registros fictícios. A implementação traz evidências de qualidade em testes de integração, regressão, navegação e acessibilidade automatizada.
-
-A transição para uso institucional exigiria acordar regras de acesso e retenção, validar os serviços externos de e-mail e análise de arquivos e medir desempenho com a carga esperada. O projeto já oferece pontos de integração para esses serviços e documentação para a homologação.
-
-## Apresentação para recrutadores
-
-Desenvolvi o UniVoz, uma plataforma de ouvidoria universitária, a partir de um cenário comum na gestão acadêmica: registrar manifestações, distribuir o atendimento e acompanhar prazos em vários campi. Implementei o fluxo full-stack com React, TypeScript e PostgreSQL, incluindo autorização por perfil, protocolos idempotentes, trilha de atendimento e indicadores. O repositório traz uma demonstração local com dados sintéticos e testes automatizados que permitem revisar tanto as decisões de engenharia quanto os fluxos da aplicação.
+Para uma implantação institucional, é necessário definir a retenção de dados, homologar e-mail e análise de anexos, validar acessibilidade com usuários e medir o desempenho sob a carga esperada. [Segurança](../SECURITY.md) · [Relatório de auditoria](../AUDIT_REPORT.md)

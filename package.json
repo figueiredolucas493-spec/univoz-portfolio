@@ -1,6 +1,6 @@
 {
   "name": "univoz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,11 @@
     "lint": "eslint .",
     "build": "tsc --noEmit && vite build",
     "test": "tsx --env-file-if-exists=.env.test --test tests/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:seed:presentation": "tsx --env-file-if-exists=.env scripts/seed-presentation.ts",
+    "start": "node --import tsx server/production.ts",
+    "start:demo": "node --import tsx scripts/start-demo.mjs",
+    "test:hosting": "tsx --env-file-if-exists=.env.test --test tests/hosting/*.test.ts"
   },
   "dependencies": {
     "fflate": "^0.8.3",

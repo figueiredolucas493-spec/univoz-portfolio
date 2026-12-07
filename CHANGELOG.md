@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.2.0
+
+- Revisão de textos, hierarquia, alinhamento e contraste no acesso, nos painéis e nos formulários.
+- Seletores com estados visuais e transições, usando controles nativos compatíveis com teclado.
+- Tema claro e escuro com preferência persistente no navegador.
+- Base de apresentação com 864 demandas sintéticas de seis meses, oito campi da UEPB e a Unidade Acadêmica de Sousa.
+
 ## 0.1.0
 
 - Fluxo de demanda para estudantes e docentes com rascunho, revisão, protocolo, mensagens, notificação, avaliação e reabertura.

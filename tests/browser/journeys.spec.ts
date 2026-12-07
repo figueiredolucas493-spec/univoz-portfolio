@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { expect,test,type Page } from '@playwright/test';
+import { captureEvidence } from './evidence';
 
 async function signIn(page:Page,label:string) {
   await page.goto('/');
   await page.getByRole('button',{name:label,exact:true}).click();
   await expect(page.getByText('Ambiente de demonstração · Dados sintéticos')).toBeVisible();
 }
-const screenshot = (page:Page,name:string) => page.screenshot({ path:'docs/screenshots/'+name+'.png',animations:'disabled',fullPage:true });
 async function logout(page:Page) {
   await page.getByRole('button',{name:'Sair',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Acesse sua conta'})).toBeVisible();
@@ -18,12 +18,12 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Acesse sua conta'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Estudante',exact:true})).toBeVisible();
-  await screenshot(page,'01-acesso');
+  await captureEvidence(page,'01-acesso');
   await signIn(page,'Estudante');
   await expect(page.getByRole('heading',{name:'Olá, Ana!'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Demandas recentes'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Ver todas'})).toBeVisible();
-  await screenshot(page,'02-painel-estudante');
+  await captureEvidence(page,'02-painel-estudante');
   await page.getByRole('link',{name:'Nova demanda',exact:true}).last().click();
   const title='Playwright '+randomUUID().slice(0,8);
   await page.getByRole('combobox',{name:'Categoria *',exact:true}).selectOption({label:'Infraestrutura'});
@@ -31,7 +31,7 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
   await page.getByLabel('Descrição detalhada *',{exact:false}).fill('Teste sintético da jornada de registro pelo navegador.');
   await page.getByLabel('Em qual ambiente ocorreu o problema?').fill('Bloco C');
   await page.getByLabel('Local',{exact:true}).fill('Bloco C');
-  await screenshot(page,'03-nova-demanda');
+  await captureEvidence(page,'03-nova-demanda');
   await page.getByRole('button',{name:'Revisar demanda'}).click();
   await expect(page.getByRole('heading',{name:'Revise antes de enviar'})).toBeVisible();
   await page.getByRole('button',{name:'Enviar demanda'}).click();
@@ -41,13 +41,13 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
   await page.getByRole('link',{name:'Acompanhar demanda'}).click();
   await expect(page.getByRole('heading',{name:title})).toBeVisible();
   const path=new URL(page.url()).pathname;
-  await screenshot(page,'04-detalhe');
+  await captureEvidence(page,'04-detalhe');
   await logout(page);
   await signIn(page,'Admin local');
   await page.getByRole('link',{name:'Gestão de demandas',exact:true}).click();
   await page.getByPlaceholder('Assunto ou protocolo').fill(protocol!);
   await page.getByRole('link',{name:title,exact:true}).click();
-  await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Atendimento',exact:true})).toBeVisible();
   await page.getByRole('combobox',{name:'Status',exact:true}).selectOption('triage');
   await page.getByRole('combobox',{name:'Prioridade',exact:true}).selectOption('high');
   await page.getByRole('combobox',{name:'Responsável',exact:true}).selectOption({label:'Camila Duarte'});
@@ -62,7 +62,7 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
   await page.getByLabel('Resposta ao solicitante').fill('O atendimento foi concluído.');
   await page.getByRole('button',{name:'Salvar atualização'}).click();
   await expect(page.locator('.detail-summary').getByText('Concluída',{exact:true})).toBeVisible();
-  await screenshot(page,'05-atendimento');
+  await captureEvidence(page,'05-atendimento');
   await logout(page);
   await signIn(page,'Estudante');
   await page.goto(path);
@@ -81,7 +81,7 @@ test('estudante registra, administração atende e estudante avalia',async ({pag
 test('docente retoma rascunho, vincula unidade e confirma solicitação',async ({page})=>{
   await signIn(page,'Docente');
   await expect(page.getByRole('heading',{name:'Olá, Rafael!'})).toBeVisible();
-  await screenshot(page,'06-painel-docente');
+  await captureEvidence(page,'06-painel-docente');
   await page.getByRole('link',{name:'Nova solicitação',exact:true}).last().click();
   await page.getByRole('combobox',{name:'Categoria *',exact:true}).selectOption({label:'Laboratórios'});
   await page.getByRole('combobox',{name:'Departamento, laboratório ou setor',exact:true}).selectOption({label:'Laboratório de Informática'});
@@ -107,11 +107,11 @@ test('administração central navega, administra, exporta e adapta o layout',asy
   await signIn(page,'Admin central');
   await expect(page.getByRole('heading',{name:'Evolução das demandas'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Demandas por categoria'})).toBeVisible();
-  await screenshot(page,'07-dashboard-administrativo');
+  await captureEvidence(page,'07-dashboard-administrativo');
   await page.getByRole('link',{name:'Gestão de demandas',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Gestão de demandas'})).toBeVisible();
   await expect(page.locator('.demands-table .row-title').first()).toBeVisible();
-  await screenshot(page,'08-gestao-demandas');
+  await captureEvidence(page,'08-gestao-demandas');
   await page.getByRole('button',{name:'Quadro',exact:true}).click();
   await expect(page.locator('.kanban a').first()).toBeVisible();
   await page.getByRole('link',{name:'Relatórios',exact:true}).click();
@@ -143,7 +143,7 @@ test('administração central navega, administra, exporta e adapta o layout',asy
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
   await page.setViewportSize({width:390,height:844});
-  await screenshot(page,'09-gestao-mobile');
+  await captureEvidence(page,'09-gestao-mobile');
   await page.getByRole('button',{name:'Abrir menu'}).click();
   await expect(page.getByRole('navigation',{name:'Navegação principal'})).toBeVisible();
   await page.getByRole('button',{name:'Fechar menu',exact:true}).click();
