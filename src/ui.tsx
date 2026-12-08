@@ -1,5 +1,5 @@
 import { useEffect,useState,type ReactNode } from 'react';
-import { AudioLines, CircleAlert, CircleHelp, Inbox, MessageSquare, Building2, LayoutList, ChevronRight, ChevronLeft } from 'lucide-react';
+import { CircleAlert, CircleHelp, Inbox, MessageSquare, Building2, LayoutList, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { labels,type DemandRow,type Status } from './domain';
 
@@ -51,10 +51,11 @@ export function elapsed(hours: number | null) {
   return hours>=24 ? numeric(hours/24)+' dias' : numeric(hours)+' h';
 }
 
-const logo = Object.values(import.meta.glob<string>('./assets/univoz-horizontal.*', { query:'?url', import:'default', eager:true }))[0];
 export function Brand() {
-  if (logo) return <span className="brand-logo-wrap"><img className="brand-image" src={logo} alt="UniVoz · Gestão universitária"/></span>;
-  return <span className="brand"><span className="brand-symbol" aria-hidden="true"><AudioLines size={24}/></span><span>Uni<span>Voz</span><small>GESTÃO UNIVERSITÁRIA</small></span></span>;
+  return <span className="brand">
+    <img className="brand-symbol" src="/univoz-icon.svg" width="40" height="40" alt=""/>
+    <span><strong>Uni<span>Voz</span></strong><small>Gestão universitária</small></span>
+  </span>;
 }
 export function Alert({children,good = false}: { children: ReactNode; good?: boolean }) {
   return <div className={'feedback '+(good?'success':'')} role={good?'status':'alert'}><CircleAlert size={19}/><span>{children}</span></div>;
