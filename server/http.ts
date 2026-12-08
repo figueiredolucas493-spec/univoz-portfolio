@@ -48,14 +48,17 @@ export function validId(value: string | undefined): string {
 
 export function appOrigin() {
   const renderOrigin = process.env.RENDER === 'true' ? process.env.RENDER_EXTERNAL_URL : undefined;
-  const configured = process.env.APP_ORIGIN || renderOrigin;
+  const onVercel = process.env.VERCEL === '1';
+  const productionHost = process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined;
+  const vercelHost = onVercel && (productionHost || process.env.VERCEL_URL);
+  const configured = process.env.APP_ORIGIN || renderOrigin || (vercelHost ? 'https://' + vercelHost : undefined);
+  const requiresHttps = process.env.NETLIFY || onVercel || process.env.NODE_ENV === 'production';
   if (!configured) {
-    if (process.env.NETLIFY || process.env.NODE_ENV === 'production') throw new Error('APP_ORIGIN ausente');
+    if (requiresHttps) throw new Error('APP_ORIGIN ausente');
     return 'http://localhost:3000';
   }
   const url = new URL(configured);
-  if (url.origin !== configured || (process.env.NETLIFY && url.protocol !== 'https:') ||
-    (process.env.NODE_ENV === 'production' && url.protocol !== 'https:')) throw new Error('APP_ORIGIN inválida');
+  if (url.origin !== configured || (requiresHttps && url.protocol !== 'https:')) throw new Error('APP_ORIGIN inválida');
   return url.origin;
 }
 
@@ -67,6 +70,6 @@ export function checkOrigin(req: Request) {
 
 export function fixturesEnabled() {
   const origin = appOrigin();
-  return !process.env.NETLIFY && process.env.NODE_ENV !== 'production' &&
+  return !process.env.NETLIFY && process.env.VERCEL !== '1' && process.env.NODE_ENV !== 'production' &&
     process.env.ALLOW_LOCAL_FIXTURES === '1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 }

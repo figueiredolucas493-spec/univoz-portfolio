@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { questionSchema, roles, type SessionUser } from '../src/domain';
-import { hashPassword } from './auth';
-import { database } from './db';
-import { audit } from './demands';
-import { body, HttpError, json, validId } from './http';
-import { requireAdmin } from './scope';
+import { questionSchema, roles, type SessionUser } from '../src/domain.js';
+import { hashPassword } from './auth.js';
+import { database } from './db.js';
+import { audit } from './demands.js';
+import { body, HttpError, json, validId } from './http.js';
+import { requireAdmin } from './scope.js';
 
 const name = z.string().trim().min(2).max(120);
 const active = z.boolean().default(true);

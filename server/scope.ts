@@ -1,6 +1,6 @@
-import { admin, type SessionUser } from '../src/domain';
-import type { Query } from './db';
-import { HttpError } from './http';
+import { admin, type SessionUser } from '../src/domain.js';
+import type { Query } from './db.js';
+import { HttpError } from './http.js';
 
 export function scope(sql: Query, user: SessionUser, drafts = true) {
   return sql`d.university_id=${user.university_id}

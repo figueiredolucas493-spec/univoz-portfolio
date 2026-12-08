@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { admin, formSchema, isTerminal, labels, legalTransition, priorities, statuses, submittedSchema,
-  type DemandDetail, type DemandForm, type DemandRow, type Question, type SessionUser, type Status } from '../src/domain';
-import { database, type Query } from './db';
-import { body, fixturesEnabled, HttpError, json } from './http';
-import { demandSelect, scope } from './scope';
+  type DemandDetail, type DemandForm, type DemandRow, type Question, type SessionUser, type Status } from '../src/domain.js';
+import { database, type Query } from './db.js';
+import { body, fixturesEnabled, HttpError, json } from './http.js';
+import { demandSelect, scope } from './scope.js';
 
 interface LockedDemand { id: string; campus_id: string; requester_id: string; status: Status; version: number; protocol: string | null; priority: string; assignee_id: string | null; deadline: Date | null }
 

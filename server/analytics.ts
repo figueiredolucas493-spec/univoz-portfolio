@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { admin, kinds, priorities, roles, statuses, type DashboardData, type DemandRow, type Group, type SessionUser } from '../src/domain';
-import { database, type Query } from './db';
-import { HttpError, json } from './http';
-import { demandSelect, scope } from './scope';
+import { admin, kinds, priorities, roles, statuses, type DashboardData, type DemandRow, type Group, type SessionUser } from '../src/domain.js';
+import { database, type Query } from './db.js';
+import { HttpError, json } from './http.js';
+import { demandSelect, scope } from './scope.js';
 
 const filterSchema = z.object({
   q: z.string().trim().max(120).optional(),
