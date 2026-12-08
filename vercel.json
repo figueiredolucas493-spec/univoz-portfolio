@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "regions": ["iad1"],
   "rewrites": [
-    { "source": "/api/:path+", "destination": "/api/univoz?__univoz_route=:path+" },
+    { "source": "/api/:path+", "destination": "/api/univoz?__univoz_route=:path" },
     { "source": "/:path((?!api(?:/|$)|assets(?:/|$)|.*\\.).*)", "destination": "/index.html" }
   ],
   "headers": [
