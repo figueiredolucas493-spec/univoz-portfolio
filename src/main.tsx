@@ -8,6 +8,7 @@ import { ThemeToggle } from './appearance';
 import './palette.css';
 import './styles.css';
 import './select.css';
+import './login.css';
 const Announcements=lazy(async()=>({default:(await import('./settings')).Announcements}));
 const Help=lazy(async()=>({default:(await import('./settings')).Help}));
 const Notifications=lazy(async()=>({default:(await import('./settings')).Notifications}));
@@ -70,9 +71,10 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
         <p className="story-title">Ouvidoria universitária</p>
         <p>Registre uma demanda, consulte o protocolo e acompanhe as respostas da sua instituição.</p>
       </div>
+      <img className="login-photo" src="/campus-univoz.webp" width="1100" height="733" alt="" fetchPriority="high"/>
     </section>
     <section className="login-side">
-      <div className="login-tools"><div className="mobile-brand"><Brand/></div><ThemeToggle withLabel/></div>
+      <div className="login-tools"><div className="login-mobile-brand"><Brand/></div><ThemeToggle withLabel/></div>
       <div className="login-card">
       <h1>{reset?'Redefinir senha':recover?'Recuperar senha':'Acesse sua conta'}</h1>
       <p>{reset?'Escolha uma nova senha para o seu acesso.':recover?'Informe os dados vinculados à sua conta.':'Use o código da instituição e sua matrícula ou e-mail.'}</p>
