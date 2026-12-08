@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { dashboardData, filters, listDemands } from './analytics';
-import { changePassword, limitRate, login, logout, recover, requireUser, reset } from './auth';
-import { database } from './db';
-import { detail, download, rateDemand, recent, reference, saveDemand, sendMessage, treat, upload } from './demands';
-import { appOrigin, checkOrigin, fixturesEnabled, HttpError, json, validId } from './http';
-import { manage } from './organization';
-import { report } from './report';
+import { dashboardData, filters, listDemands } from './analytics.js';
+import { changePassword, limitRate, login, logout, recover, requireUser, reset } from './auth.js';
+import { database } from './db.js';
+import { detail, download, rateDemand, recent, reference, saveDemand, sendMessage, treat, upload } from './demands.js';
+import { appOrigin, checkOrigin, fixturesEnabled, HttpError, json, validId } from './http.js';
+import { manage } from './organization.js';
+import { report } from './report.js';
 
 export async function handle(req: Request, ip = 'unknown') {
   const correlation = randomUUID();

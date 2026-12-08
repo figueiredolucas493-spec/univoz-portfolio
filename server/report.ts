@@ -1,11 +1,11 @@
 import { zipSync, strToU8 } from 'fflate';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { labels, type SessionUser } from '../src/domain';
-import { dashboardData, exportRows, filters } from './analytics';
-import { database } from './db';
-import { audit } from './demands';
-import { HttpError } from './http';
-import { requireAdmin } from './scope';
+import { labels, type SessionUser } from '../src/domain.js';
+import { dashboardData, exportRows, filters } from './analytics.js';
+import { database } from './db.js';
+import { audit } from './demands.js';
+import { HttpError } from './http.js';
+import { requireAdmin } from './scope.js';
 
 export const csvCell = (value: string) => '"' + (/^[\s\p{Cc}]*[=+\-@]/u.test(value) ? "'" : '') + value.replaceAll('"','""') + '"';
 const xml = (s: string) => s.replace(/\p{Cc}/gu, c => ['\t','\n','\r'].includes(c) ? c : '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

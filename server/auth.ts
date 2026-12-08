@@ -1,9 +1,9 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { z } from 'zod';
-import type { SessionUser } from '../src/domain';
-import { database } from './db';
-import { appOrigin, body, HttpError, json } from './http';
+import type { SessionUser } from '../src/domain.js';
+import { database } from './db.js';
+import { appOrigin, body, HttpError, json } from './http.js';
 
 const cookieName = 'univoz_session';
 const lifetime = 12 * 3600;

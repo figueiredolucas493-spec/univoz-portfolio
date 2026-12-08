@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
-import { configuredOrigin, handle } from '../server/api';
-import { json } from '../server/http';
+import { configuredOrigin, handle } from '../server/api.js';
+import { json } from '../server/http.js';
 
 const routeKey = '__univoz_route';
 
