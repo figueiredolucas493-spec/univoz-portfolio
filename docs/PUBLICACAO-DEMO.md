@@ -10,6 +10,8 @@ A Vercel serve o bundle Vite e encaminha `/api` para uma função Node.js. Para 
 2. Nas variáveis de ambiente de **Production**, preencha `DATABASE_URL` com a conexão PostgreSQL com TLS e `APP_ORIGIN` com o endereço público completo em HTTPS, sem a barra final.
 3. Publique ou faça um novo deploy. A rota `/api/health` deve devolver `{"status":"ok"}`.
 
+Se a build não receber o domínio público do provedor, defina `UNI_PUBLIC_ORIGIN` com a origem HTTPS completa. A imagem de compartilhamento usará esse endereço.
+
 O deploy temporário por CLI recebe um domínio de produção e expira na data indicada pela Vercel. O UniVoz usa o domínio de produção informado pela Vercel como origem se `APP_ORIGIN` não estiver definida. Um banco temporário da Neon tem prazo próprio de 72 horas. [Deploy temporário](https://vercel.com/docs/deployments/deploy-without-logging-in) · [PostgreSQL temporário](https://neon.com/docs/reference/claimable-neon)
 
 ## Render Free
