@@ -2,6 +2,16 @@
 
 O UniVoz precisa de um servidor Node.js e um PostgreSQL. O servidor de publicação entrega a interface e a API no mesmo endereço, com sessões protegidas por HTTPS.
 
+## Vercel Hobby com PostgreSQL
+
+A Vercel serve o bundle Vite e encaminha `/api` para uma função Node.js. Para uma demonstração vinculada à sua conta, importe a branch `main` em um projeto Hobby e selecione Node.js 22. Crie um banco PostgreSQL exclusivo para a demonstração. A Vercel lista provedores gratuitos no Marketplace. [Plano Hobby](https://vercel.com/docs/plans/hobby) · [Integrações de armazenamento](https://vercel.com/docs/storage)
+
+1. Aplique as migrações e carregue a massa sintética conforme [APRESENTACAO.md](../APRESENTACAO.md#preparar-o-banco).
+2. Nas variáveis de ambiente de **Production**, preencha `DATABASE_URL` com a conexão PostgreSQL com TLS e `APP_ORIGIN` com o endereço público completo em HTTPS, sem a barra final.
+3. Publique ou faça um novo deploy. A rota `/api/health` deve devolver `{"status":"ok"}`.
+
+O deploy temporário por CLI recebe um domínio de produção e expira na data indicada pela Vercel. O UniVoz usa o domínio de produção informado pela Vercel como origem se `APP_ORIGIN` não estiver definida. Um banco temporário da Neon tem prazo próprio de 72 horas. [Deploy temporário](https://vercel.com/docs/deployments/deploy-without-logging-in) · [PostgreSQL temporário](https://neon.com/docs/reference/claimable-neon)
+
 ## Render Free
 
 O Blueprint do repositório configura um Web Service e um PostgreSQL 17, ambos com plano **Free**. O banco fica acessível pela rede interna e a aplicação recebe um endereço HTTPS. O banco gratuito expira em 30 dias. O serviço web adormece após 15 minutos sem tráfego e a primeira abertura pode levar cerca de um minuto. Abra o endereço antes da apresentação. O Render exige idade mínima de 16 anos. O Codespaces é a opção para apresentar usando a conta do GitHub. [Limites do plano gratuito](https://render.com/docs/free) · [Regras de elegibilidade](https://render.com/terms)
