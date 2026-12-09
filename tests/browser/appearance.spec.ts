@@ -96,9 +96,20 @@ test('painel de apresentação abre os seis meses e filtra os oito campi e Sousa
   test.skip(!password,'Execute o seed de apresentação e carregue UNI_PRESENTATION_PASSWORD para validar este tenant.');
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto('/');
-  await page.getByLabel('Instituição',{exact:true}).fill('uepb-apresentacao-demo');
-  await page.getByLabel('Matrícula ou e-mail institucional').fill('central@apresentacao.univoz.test');
-  await page.getByLabel('Senha',{exact:true}).fill(password!);
+  const passwordField = page.getByLabel('Senha', { exact: true });
+  for (const [label, identifier] of [
+    ['Estudante', 'estudante.cg'],
+    ['Docente', 'docente.cg'],
+    ['Admin local', 'local.cg'],
+    ['Admin central', 'central'],
+  ]) {
+    await page.getByRole('button', { name: 'Usar acesso de '+label, exact: true }).click();
+    await expect(page.getByLabel('Instituição', { exact: true })).toHaveValue('uepb-apresentacao-demo');
+    await expect(page.getByLabel('Matrícula ou e-mail institucional')).toHaveValue(identifier + '@apresentacao.univoz.test');
+    await expect(passwordField).toBeFocused();
+    await expect(passwordField).toBeEmpty();
+  }
+  await passwordField.fill(password!);
   await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await expect(page.getByText('Ambiente de demonstração · Dados sintéticos')).toBeVisible();
   await expect(page.getByRole('combobox',{name:'Período',exact:true})).toHaveValue('semester');

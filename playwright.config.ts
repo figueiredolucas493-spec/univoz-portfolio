@@ -14,7 +14,7 @@ export default defineConfig({
   webServer:{
     command:'node scripts/dev.mjs --host 127.0.0.1 --port 4199 --strictPort',
     url:baseURL+'/api/health',
-    env:{APP_ORIGIN:baseURL},
+    env:{APP_ORIGIN:baseURL,UNI_PRESENTATION_SHORTCUTS:'1'},
     reuseExistingServer:false,
     timeout:40000,
   },
