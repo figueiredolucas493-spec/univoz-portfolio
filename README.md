@@ -2,9 +2,13 @@
 
 [![CI](https://github.com/figueiredolucas493-spec/univoz-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/figueiredolucas493-spec/univoz-portfolio/actions/workflows/ci.yml)
 
-O UniVoz é um projeto de portfólio sobre ouvidoria universitária. Estudantes e docentes registram manifestações e acompanham seus protocolos. A administração local atende as demandas do campus, e a central acompanha indicadores e gerencia a instituição.
+O UniVoz reúne o registro, o atendimento e o acompanhamento de manifestações universitárias. Estudantes e docentes recebem um protocolo. A administração local atende as demandas do campus. A administração central acompanha prazos e indicadores da instituição.
 
-Para ver o fluxo completo, registre uma manifestação como estudante, conclua o atendimento como administrador local e volte ao perfil de estudante para avaliar. O cenário de apresentação inclui 864 demandas fictícias distribuídas por seis meses, com oito campi e a Unidade Acadêmica de Sousa da UEPB. [Perfis de apresentação](APRESENTACAO.md) · [Publicação temporária](docs/PUBLICACAO-DEMO.md)
+**[Abrir a demonstração](https://univoz-portfolio.vercel.app/apresentacao)** · [Roteiro com os quatro perfis](APRESENTACAO.md) · [Histórico de desenvolvimento](docs/HISTORICO.md)
+
+A demonstração usa 864 demandas sintéticas distribuídas por seis meses. A estrutura toma como referência oito campi e a Unidade Acadêmica de Sousa da UEPB. O ambiente publicado é temporário. O roteiro local permite recriar o cenário com PostgreSQL.
+
+![Marca UniVoz ao lado de uma ilustração de campus universitário](public/previa-univoz.jpg)
 
 ## Executar localmente
 
@@ -30,12 +34,12 @@ Abra o servidor local e escolha um perfil em **Explorar demonstração**. [local
 
 A interface em React e a API em TypeScript usam a mesma origem. No PostgreSQL, as consultas restringem a universidade, o campus ou o solicitante conforme o vínculo da sessão. O registro de um protocolo reúne a demanda, o histórico e as notificações em uma transação. O painel e os relatórios compartilham os filtros e as regras de cálculo. [Escopo e decisões verificáveis](docs/ESTUDO-DE-CASO.md) · [Arquitetura](ARCHITECTURE.md) · [Modelo de dados](DATABASE.md) · [API](API.md)
 
-<details>
-<summary>Painel administrativo da versão inicial</summary>
-
-![Painel administrativo da versão inicial com protocolos e indicadores fictícios](docs/screenshots/07-dashboard-administrativo.png)
-
-</details>
+| Camada | Onde começar |
+| --- | --- |
+| Interface e jornadas | [React](src/main.tsx) e [testes no navegador](tests/browser) |
+| Triagem e autorização | [API](server/api.ts) e [escopo de acesso](server/scope.ts) |
+| Protocolo e histórico | [Regras de atendimento](server/demands.ts) e [migrações PostgreSQL](db) |
+| Painel e relatórios | [Indicadores](server/analytics.ts) e [cálculo de referência](scripts/reference_metrics.py) |
 
 ## Verificação
 
