@@ -1,4 +1,4 @@
-import { StrictMode,Suspense,lazy,useEffect,useState,type FormEvent } from 'react';
+import { StrictMode,Suspense,lazy,useEffect,useRef,useState,type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter,Link,NavLink,Navigate,Route,Routes,useLocation,useNavigate } from 'react-router-dom';
 import { Bell,Building2,ClipboardList,Headphones,LayoutGrid,LogOut,Menu,Megaphone,Search,Settings,ShieldCheck,UserRound,X,Plus,BarChart3,LockKeyhole,Eye,EyeOff,GraduationCap,Users,Landmark } from 'lucide-react';
@@ -21,13 +21,14 @@ const Dashboard=lazy(async()=>({default:(await import('./overview')).Dashboard})
 const DemandList=lazy(async()=>({default:(await import('./overview')).DemandList}));
 
 const demoRoles = [
-  { label:'Estudante', id:'estudante', icon:GraduationCap },
-  { label:'Docente', id:'docente', icon:Users },
-  { label:'Admin local', id:'local', icon:Building2 },
-  { label:'Admin central', id:'central', icon:ShieldCheck },
+  { label:'Estudante', id:'estudante', presentationId:'estudante.cg', icon:GraduationCap },
+  { label:'Docente', id:'docente', presentationId:'docente.cg', icon:Users },
+  { label:'Admin local', id:'local', presentationId:'local.cg', icon:Building2 },
+  { label:'Admin central', id:'central', presentationId:'central', icon:ShieldCheck },
 ];
 function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
-  const config=useResource<{demo:boolean;recovery:boolean}>('/config');
+  const config=useResource<{demo:boolean;recovery:boolean;presentationShortcuts?:boolean}>('/config');
+  const formRef=useRef<HTMLFormElement>(null);
   const location=useLocation();
   const navigate=useNavigate();
   const reset=location.pathname==='/redefinir-senha';
@@ -37,6 +38,17 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
   const [error,setError]=useState('');
   const [success,setSuccess]=useState('');
   useEffect(()=>{ setError('');setSuccess(''); },[location.pathname]);
+
+  function fillPresentationProfile(profile: string) {
+    const institution = formRef.current?.querySelector<HTMLInputElement>('[name="institution"]');
+    const identifier = formRef.current?.querySelector<HTMLInputElement>('[name="identifier"]');
+    if (!institution || !identifier || !demoRoles.some(role => role.presentationId === profile)) return;
+
+    institution.value = 'uepb-apresentacao-demo';
+    identifier.value = profile+'@apresentacao.univoz.test';
+    setError('');
+    formRef.current?.querySelector<HTMLInputElement>('[name="password"]')?.focus();
+  }
 
   async function enter(institution:string,identifier:string,password:string) {
     setBusy(true);setError('');
@@ -79,7 +91,19 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
       <h1>{reset?'Redefinir senha':recover?'Recuperar senha':'Acesse sua conta'}</h1>
       <p>{reset?'Escolha uma nova senha para o seu acesso.':recover?'Informe os dados vinculados à sua conta.':'Use o código da instituição e sua matrícula ou e-mail.'}</p>
       {error && <Alert>{error}</Alert>}{expired && !error && <Alert>Sua sessão expirou. Entre novamente para continuar.</Alert>}{success && <Alert good>{success}</Alert>}
-      <form className="login-form" onSubmit={submit} key={location.pathname}>
+      {!recover && !reset && config.data?.presentationShortcuts &&
+        <div className="presentation-access" role="group" aria-labelledby="presentation-label">
+          <strong id="presentation-label">Perfis de demonstração</strong>
+          <div className="demo-roles">
+            {demoRoles.map(({ label, presentationId, icon: Icon }) =>
+              <button type="button" className="demo-role" key={presentationId} disabled={busy}
+                aria-label={'Usar acesso de '+label} onClick={() => fillPresentationProfile(presentationId)}>
+                <Icon size={15} aria-hidden="true"/>{label}
+              </button>
+            )}
+          </div>
+        </div>}
+      <form className="login-form" ref={formRef} onSubmit={submit} key={location.pathname}>
         {!reset && <><label>Instituição<div className="input-icon"><Landmark size={18}/><input name="institution" required placeholder="Ex.: uepb" autoCapitalize="none" autoComplete="organization" pattern="[A-Za-z0-9-]+" maxLength={60}/></div></label>
         <label>Matrícula ou e-mail institucional<div className="input-icon"><UserRound size={18}/><input required name="identifier" placeholder="Digite sua matrícula ou e-mail" autoComplete="username" maxLength={200}/></div></label></>}
         {!recover && <label>{reset?'Nova senha':'Senha'}<div className="input-icon"><LockKeyhole size={18}/><input name="password" type={show?'text':'password'} placeholder={reset?'Use pelo menos 12 caracteres':'Digite sua senha'} required minLength={reset?12:1} maxLength={128} autoComplete={reset?'new-password':'current-password'}/><button type="button" className="icon-button" onClick={()=>setShow(!show)} aria-label={show?'Ocultar senha':'Mostrar senha'}>{show?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label>}

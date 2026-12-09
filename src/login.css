@@ -85,6 +85,17 @@
 }
 
 .login-card > p { color: var(--muted); margin: .7rem 0 1.45rem; }
+.presentation-access {
+  margin-bottom: 1.05rem;
+  padding: .7rem .8rem;
+  background: var(--raised);
+  border: 1px solid var(--outline);
+  border-radius: 9px;
+}
+.presentation-access > strong { font-size: .92rem; }
+.presentation-access .demo-role { background: var(--paper); }
+.presentation-access .demo-role:hover:not(:disabled) { background: var(--selected); }
+
 .login-form { display: grid; gap: .88rem; }
 .login-form > label { gap: .33rem; font-size: .95rem; }
 .login-form .input-icon { min-height: 46px; }

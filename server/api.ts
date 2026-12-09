@@ -23,7 +23,11 @@ export async function handle(req: Request, ip = 'unknown') {
       await database()`SELECT 1`;
       return json({ status:'ok' });
     }
-    if (resource === 'config' && get && !id) return json({ demo: fixturesEnabled(), recovery: !!(process.env.RESEND_API_KEY && process.env.RECOVERY_FROM_EMAIL) });
+    if (resource === 'config' && get && !id) return json({
+      demo: fixturesEnabled(),
+      recovery: !!(process.env.RESEND_API_KEY && process.env.RECOVERY_FROM_EMAIL),
+      presentationShortcuts: process.env.UNI_PRESENTATION_SHORTCUTS === '1',
+    });
     if (resource === 'auth' && !action) {
       if (id === 'login' && post) return await login(req,ip);
       if (id === 'logout' && post) return await logout(req);
