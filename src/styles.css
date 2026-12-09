@@ -140,7 +140,7 @@ button.metric-line:hover{background:var(--selected);color:var(--link)}
 .row-title:hover{color:var(--link);text-decoration:underline}
 .data-table td small{display:block;margin-top:.26rem;font-size:.77rem}
 .row-action{min-width:28px;min-height:28px}
-.badge{display:inline-flex;align-items:center;gap:.34rem;border-radius:100px;padding:.22rem .53rem;white-space:nowrap;max-width:100%;font-size:.78rem;font-weight:750;line-height:1.35;background:var(--outline);color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:.34rem;border-radius:100px;padding:.22rem .53rem;white-space:nowrap;max-width:100%;font-size:.78rem;font-weight:750;line-height:1.35;background:var(--raised);color:var(--label)}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
 .status-done{background:var(--success-bg);color:var(--success-ink)}
 .status-handling,.status-received,.status-forwarded{background:var(--selected);color:var(--link)}
@@ -158,7 +158,7 @@ button.metric-line:hover{background:var(--selected);color:var(--link)}
 .empty .soft-icon{background:var(--selected)}
 .skeleton{min-height:106px;border-radius:14px;border:1px solid var(--outline);background:var(--paper);display:grid;align-content:space-evenly;padding:1rem;gap:.6rem}
 .skeleton.tall{min-height:235px}
-.skeleton span{height:14px;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--raised) 20%,var(--hover) 50%,var(--raised) 80%);background-size:250% 100%;animation:pulse 1.8s ease infinite}
+.skeleton span{height:14px;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--raised) 20%,var(--hover) 50%,var(--raised) 80%);background-size:250% 100%;animation:pulse 1.15s ease 1}
 .skeleton span:first-child{width:42%}.skeleton span:last-child{width:74%}
 @keyframes pulse{from{background-position:100% 0}to{background-position:0 0}}
 .filter-panel{padding:.9rem 1rem;margin:0 0 .85rem}

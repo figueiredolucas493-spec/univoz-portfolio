@@ -25,7 +25,7 @@ select:disabled {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  select::picker-icon { color: var(--muted); transition: rotate 150ms ease; }
+  select::picker-icon { color: var(--muted); transition: rotate 160ms ease-out; }
   select:open { border-color: var(--focus); box-shadow: 0 0 0 3px var(--focus-halo); }
   select:open::picker-icon { rotate: 180deg; }
   select::picker(select) {
@@ -39,7 +39,7 @@ select:disabled {
     box-shadow: var(--elevated);
     opacity: 0;
     translate: 0 -3px;
-    transition: opacity 130ms ease, translate 130ms ease, display 130ms allow-discrete, overlay 130ms allow-discrete;
+    transition: opacity 165ms ease-out, translate 165ms ease-out, display 165ms allow-discrete, overlay 165ms allow-discrete;
   }
   select:open::picker(select) { opacity: 1; translate: 0; }
   @starting-style {
@@ -47,7 +47,8 @@ select:disabled {
   }
   select option { border-radius: 5px; color: var(--ink); padding: .58rem .65rem; min-block-size: 2.2rem; white-space: normal; }
   select option:checked { background: var(--selected); color: var(--link); font-weight: 700; }
-  select option:hover, select option:focus-visible { background: var(--hover); color: var(--ink); }
+  select option:checked:hover, select option:checked:focus-visible { box-shadow: inset 2px 0 var(--focus); }
+  select option:not(:checked):hover, select option:not(:checked):focus-visible { background: var(--hover); color: var(--ink); }
   select option::checkmark { order: 1; margin-inline-start: auto; color: var(--link); }
   select option:disabled { color: var(--muted); }
 
