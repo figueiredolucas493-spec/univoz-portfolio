@@ -1,6 +1,6 @@
 # Como contribuir
 
-Abra uma branch curta a partir da `main` para cada mudança. Use nomes como `feat/filtro-por-campus`, `fix/exportacao-de-prazos` ou `docs/publicacao`. Faça commits que descrevam a mudança feita. Abra um pull request para a `main` com o motivo, os arquivos principais e a evidência de teste. Aguarde os checks do GitHub Actions antes de integrar. [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+Abra uma branch curta a partir da `main` para cada mudança. Use nomes como `feat/filtro-por-campus`, `fix/exportacao-de-prazos` ou `docs/publicacao`. Faça commits que descrevam a mudança feita. Abra um pull request para a `main` com o motivo, os arquivos principais e a evidência de teste. Aguarde os checks do GitHub Actions antes de integrar. O histórico liga cada entrega ao pull request e ao que foi possível verificar. [Histórico de desenvolvimento](docs/HISTORICO.md) [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
 
 | Se você alterar | Verifique |
 | --- | --- |
