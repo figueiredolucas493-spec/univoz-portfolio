@@ -15,10 +15,9 @@ export default defineConfig(({ mode }) => {
       {
         name: 'univoz-share-image',
         transformIndexHtml(html) {
-          const preview = html.replaceAll('content="/univoz-compartilhar.jpg"', `content="${shareOrigin}/univoz-compartilhar.jpg"`);
           return shareOrigin
-            ? preview.replace('property="og:url" content="/"', `property="og:url" content="${shareOrigin}/"`)
-            : preview;
+            ? html.replace(/content="\/(apresentacao|previa-univoz\.jpg)"/g, `content="${shareOrigin}/$1"`)
+            : html;
         },
       },
     ],

@@ -175,6 +175,7 @@ function Shell({user,onLogout}:{user:SessionUser;onLogout:()=>Promise<void>}) {
           <Route path="/relatorios" element={staff?<Dashboard user={user} report/>:<Denied/>}/>
           <Route path="/administracao" element={user.role==='central_admin'?<Organization/>:<Denied/>}/>
           <Route path="/auditoria" element={user.role==='central_admin'?<Audit/>:<Denied/>}/>
+          <Route path="/apresentacao" element={<Navigate to="/" replace/>}/>
           <Route path="/login" element={<Navigate to="/" replace/>}/>
           <Route path="*" element={<Denied missing/>}/>
         </Routes></Suspense>
