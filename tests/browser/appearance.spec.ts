@@ -29,6 +29,22 @@ test('preferência de tema persiste do acesso ao perfil e seletor funciona pelo 
   await expect(page.getByRole('heading',{name:'Acesse sua conta'})).toBeVisible();
   await expectTheme(page,'dark');
   await expectAccessible(page);
+  const palette = await page.locator('html').evaluate(root => {
+    const styles = getComputedStyle(root);
+    return Object.fromEntries(['canvas','paper','field','raised','ink','label','muted','outline','control-line']
+      .map(token => [token,styles.getPropertyValue('--'+token).trim().slice(1)]));
+  });
+  const contrast = (first: string, second: string) => {
+    const levels = [first, second].map(token => relativeLuminance(
+      palette[token].match(/.{2}/g)!.map(hex => parseInt(hex,16)).join(','),
+    ));
+    return (Math.max(...levels) + 0.05) / (Math.min(...levels) + 0.05);
+  };
+  expect(contrast('ink','paper')).toBeGreaterThanOrEqual(7);
+  expect(contrast('label','raised')).toBeGreaterThanOrEqual(7);
+  expect(contrast('muted','paper')).toBeGreaterThanOrEqual(7);
+  expect(contrast('control-line','field')).toBeGreaterThanOrEqual(3);
+  expect(contrast('outline','canvas')).toBeGreaterThanOrEqual(3);
   await page.getByRole('button',{name:'Ativar tema claro'}).click();
   await expectTheme(page,'light');
   await page.reload();
@@ -52,6 +68,14 @@ test('preferência de tema persiste do acesso ao perfil e seletor funciona pelo 
     await page.keyboard.press('Enter');
   } else await type.press('ArrowDown');
   await expect(type).toHaveValue('request');
+  const selectionPulse = () => type.evaluate(select => {
+    select.dispatchEvent(new Event('change', { bubbles:true }));
+    return select.getAnimations().some(animation => animation.effect?.getTiming().duration === 220);
+  });
+  expect(await selectionPulse()).toBe(true);
+  await type.evaluate(select => select.getAnimations().forEach(animation => animation.cancel()));
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  expect(await selectionPulse()).toBe(false);
   await page.setViewportSize({width:360,height:760});
   await containedText(page);
   await expectAccessible(page);
@@ -144,6 +168,44 @@ test('painel de apresentação abre os seis meses e filtra os oito campi e Sousa
   const categories=page.locator('.category-bars button');
   if (await categories.count()) {
     await categories.first().click();
-    await expect(page.locator('.category-bars button[aria-pressed="true"]')).toHaveCount(1);
+    const selected = page.locator('.category-bars button[aria-pressed="true"]');
+    await expect(selected).toHaveCount(1);
+    await selected.click();
+    await expect(selected).toHaveCount(0);
+    await expect(categories.first()).toBeVisible();
+  }
+});
+
+test('a marca carrega por até dois segundos e respeita movimento reduzido',async ({page})=>{
+  for (const reducedMotion of ['no-preference','reduce'] as const) {
+    await page.emulateMedia({reducedMotion});
+    let release!: () => void;
+    const waiting = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/auth/me',async route => {
+      await waiting;
+      await route.fulfill({status:401, json:{error:'Sessão não iniciada.'}});
+    });
+    try {
+      await page.goto('/');
+      const startup = page.getByRole('status').filter({ hasText:'Verificando sua sessão' });
+      await expect(startup).toBeVisible();
+      const timing = await startup.locator('img').evaluate(icon => {
+        const style = getComputedStyle(icon);
+        return { name:style.animationName, duration:Number.parseFloat(style.animationDuration), count:style.animationIterationCount };
+      });
+      if (reducedMotion === 'reduce') expect(timing.name).toBe('none');
+      else {
+        expect(timing.name).toBe('startup-logo');
+        expect(timing.count).toBe('1');
+        expect(timing.duration).toBeGreaterThanOrEqual(1);
+        expect(timing.duration).toBeLessThanOrEqual(2);
+      }
+      release();
+      await expect(page.getByRole('heading',{name:'Acesse sua conta'})).toBeVisible();
+      await expect(startup).toHaveCount(0);
+    } finally {
+      release();
+      await page.unrouteAll({behavior:'wait'});
+    }
   }
 });

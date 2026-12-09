@@ -73,3 +73,17 @@ export function ThemeOptions() {
       </label>)}
   </fieldset>;
 }
+
+
+export function animateSelection(event: Event) {
+  const control = event.target;
+  const isField = control instanceof HTMLSelectElement ||
+    (control instanceof HTMLInputElement && (control.type === 'checkbox' || control.type === 'radio'));
+  if (!isField || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const halo = getComputedStyle(control).getPropertyValue('--focus-halo').trim();
+  control.animate?.([
+    { boxShadow: `0 0 0 2px ${halo}` },
+    { boxShadow: '0 0 0 5px transparent' },
+  ], { duration: 220, easing: 'ease-out' });
+}

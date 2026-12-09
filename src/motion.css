@@ -1,0 +1,100 @@
+.startup-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--canvas);
+}
+
+.startup-status {
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  width: min(100%, 19rem);
+  padding: 1.75rem 1rem;
+  text-align: center;
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.startup-status strong {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.startup-status > span { color: var(--muted); }
+
+:is(.segmented, .tabs) button,
+.category-bars button {
+  position: relative;
+}
+
+:is(.segmented, .tabs) button[aria-pressed='true'],
+.category-bars button[aria-pressed='true'] {
+  color: var(--link);
+  background: var(--selected);
+}
+
+:is(.segmented, .tabs) button::after,
+.category-bars button::after {
+  position: absolute;
+  content: '';
+  inset: auto .65rem 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--focus);
+  opacity: 0;
+  transform: scaleX(.86);
+  pointer-events: none;
+}
+
+:is(.segmented, .tabs) button[aria-pressed='true']::after,
+.category-bars button[aria-pressed='true']::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .startup-status img { animation: startup-logo 1.15s ease-out both; }
+
+  :is(.button, .demo-role, .theme-labeled, .pill, .category-bars button) {
+    transition: scale 120ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  :is(.button, .demo-role, .theme-labeled, .pill, .category-bars button):not(:disabled):active {
+    scale: .98;
+  }
+
+  :is(.segmented, .tabs) button::after,
+  .category-bars button::after {
+    transition: opacity 160ms ease-out, transform 180ms ease-out;
+  }
+
+  :is(.rating label, .theme-options label, .sidebar nav a, a.stat, .kanban a) {
+    transition: border-color 155ms ease-out, box-shadow 155ms ease-out;
+  }
+
+  .faq summary svg,
+  .audit-list summary svg {
+    transition: transform 160ms ease-out;
+  }
+
+  :is(.export[open] > div, .more-filters, .filter-tags .pill, .dashboard-grid > .panel) {
+    animation: reveal-control 155ms ease-out both;
+  }
+}
+
+@keyframes startup-logo {
+  0% { transform: scale(.94); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+@keyframes reveal-control {
+  from { transform: translateY(3px); }
+  to { transform: translateY(0); }
+}

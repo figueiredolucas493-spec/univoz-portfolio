@@ -4,11 +4,12 @@ import { BrowserRouter,Link,NavLink,Navigate,Route,Routes,useLocation,useNavigat
 import { Bell,Building2,ClipboardList,Headphones,LayoutGrid,LogOut,Menu,Megaphone,Search,Settings,ShieldCheck,UserRound,X,Plus,BarChart3,LockKeyhole,Eye,EyeOff,GraduationCap,Users,Landmark } from 'lucide-react';
 import { admin, labels,type SessionUser,type Notification } from './domain';
 import { Alert,api,ApiError,Brand,errorText,Skeleton,useResource } from './ui';
-import { ThemeToggle } from './appearance';
+import { animateSelection, ThemeToggle } from './appearance';
 import './palette.css';
 import './styles.css';
 import './select.css';
 import './login.css';
+import './motion.css';
 const Announcements=lazy(async()=>({default:(await import('./settings')).Announcements}));
 const Help=lazy(async()=>({default:(await import('./settings')).Help}));
 const Notifications=lazy(async()=>({default:(await import('./settings')).Notifications}));
@@ -198,10 +199,20 @@ function App() {
     void load();
     const ended=()=>{setUser(null);setExpired(true);};
     window.addEventListener('univoz-session-ended',ended);
-    return()=>window.removeEventListener('univoz-session-ended',ended);
+    document.addEventListener('change',animateSelection,true);
+    return()=>{
+      window.removeEventListener('univoz-session-ended',ended);
+      document.removeEventListener('change',animateSelection,true);
+    };
   },[]);
   useEffect(()=>{window.scrollTo({top:0,left:0});},[location.pathname]);
-  if (initial) return <div className="loading-screen"><Brand/><Skeleton/></div>;
+  if (initial) return <main className="startup-screen">
+    <div className="startup-status" role="status">
+      <img src="/univoz-icon.svg" alt="" width="64" height="64"/>
+      <strong>UniVoz</strong>
+      <span>Verificando sua sessão…</span>
+    </div>
+  </main>;
   if (error) return <div className="loading-screen"><Brand/><Alert>{error}</Alert><button className="button primary" onClick={()=>{setInitial(true);void load();}}>Tentar novamente</button></div>;
   if (!user) return <Login expired={expired} onLogin={load}/>;
   return <Shell user={user} onLogout={async()=>{await api('/auth/logout',{method:'POST'});setUser(null);setExpired(false);navigate('/login',{replace:true});}}/>;
