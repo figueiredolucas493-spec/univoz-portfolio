@@ -36,7 +36,7 @@ Antes de rodar o bloco, guarde a senha em um lugar seguro. A configuração da N
 
 ## Entrar e apresentar
 
-Preencha **Instituição** com `uepb-apresentacao-demo` e use a senha escolhida ao executar a carga.
+Abra a demonstração publicada e escolha um dos botões em **Perfis de demonstração**. O atalho preenche a instituição e o e-mail. Em uma instalação própria, preencha **Instituição** com `uepb-apresentacao-demo` e use a senha definida ao carregar a base. [Demonstração na Vercel](https://univoz-portfolio.vercel.app/compartilhar.html)
 
 | Perfil | E-mail |
 | --- | --- |
@@ -45,6 +45,15 @@ Preencha **Instituição** com `uepb-apresentacao-demo` e use a senha escolhida 
 | Docente em Campina Grande | `docente.cg@apresentacao.univoz.test` |
 | Estudante em Campina Grande | `estudante.cg@apresentacao.univoz.test` |
 
-A administração central pode combinar período, local, categoria e status. Use as barras de categoria para aplicar ou remover o filtro correspondente. Os perfis locais operam dentro de seus vínculos. O tema pode ser alternado na tela de acesso, na barra superior ou no perfil.
+Entre com o perfil escolhido. Para trocar de conta, use **Sair** no menu lateral e repita o acesso.
+
+### Roteiro por perfil
+
+1. **Estudante.** Abra **Minhas demandas** e mostre o status, o protocolo e a linha do tempo de um registro. Em **Nova demanda**, selecione uma categoria, avance até a revisão e explique como é gerado o protocolo.
+2. **Docente.** Abra **Nova solicitação**. Escolha uma categoria e mostre como vincular a solicitação a um departamento, laboratório ou setor. Passe por **Comunicados** para mostrar as informações disponíveis ao perfil.
+3. **Admin local.** Em **Gestão de demandas**, abra uma manifestação do campus e mostre as opções de triagem e atendimento. A lista segue o vínculo do perfil com o campus.
+4. **Admin central.** Em **Visão geral**, combine período, campus, categoria e status. Use uma barra de categoria para aplicar e remover o filtro. Em **Relatórios**, mostre as opções de exportação. Finalize em **Administração** e **Auditoria**.
+
+O tema pode ser alternado na tela de acesso, na barra superior ou no perfil. Para apresentar a evolução do software, abra o mapa das branches ao lado da demonstração. [Histórico de desenvolvimento](docs/HISTORICO.md)
 
 Para registrar imagens atualizadas dos dois temas, rode as jornadas com `UNI_CAPTURE_SCREENSHOTS=1` depois de carregar a base de apresentação. [Como executar o Playwright](TESTING.md#navegador)
