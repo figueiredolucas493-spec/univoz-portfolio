@@ -34,6 +34,19 @@ test('servidor de publicação entrega navegação, arquivos e sessão HTTPS', {
     assert.match(asset.headers.get('cache-control') ?? '', /immutable/);
     assert.equal((await fetch(local+'/assets/arquivo-inexistente.js')).status,404);
 
+    assert.match(html, /<link rel="icon" href="\/favicon-32\.png" type="image\/png" sizes="32x32"/);
+    const favicon = await fetch(local+'/favicon-32.png');
+    assert.equal(favicon.status,200);
+    assert.equal(favicon.headers.get('content-type'),'image/png');
+    const png = Buffer.from(await favicon.arrayBuffer());
+    assert.equal(png.readUInt32BE(16),32);
+    assert.equal(png.readUInt32BE(20),32);
+
+    const fallback = await fetch(local+'/favicon.ico');
+    assert.equal(fallback.status,200);
+    assert.equal(fallback.headers.get('content-type'),'image/vnd.microsoft.icon');
+    assert.equal(Buffer.from(await fallback.arrayBuffer()).readUInt16LE(2),1);
+
     const login = await fetch(local+'/api/auth/login',{
       method:'POST',
       headers:{'content-type':'application/json',origin},
