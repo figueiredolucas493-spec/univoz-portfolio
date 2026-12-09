@@ -13,6 +13,7 @@ O UniVoz é um projeto de portfólio sobre ouvidoria universitária. A estrutura
 | Identidade e atalhos | A tela de login ganhou nova tipografia, uma imagem ilustrativa de campus e atalhos para os quatro perfis da demonstração. A seleção preenche instituição e e-mail. Cada perfil continua entrando com sua senha. [PR #4](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/4) · [PR #5](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/5) |
 | Compatibilidade e acessibilidade | O ícone da aba passou a oferecer PNG e ICO. Os controles ganharam feedback breve, com respeito à preferência de movimento reduzido. As verificações medem contraste e exercitam a seleção e a remoção de filtros. [PR #6](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/6) · [PR #7](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/7) |
 | Cartão de compartilhamento | O link de apresentação ganhou uma imagem em JPEG com a marca e o campus, além de um endereço próprio para novas mensagens. Os testes exercitam o link com e sem sessão e conferem os metadados da página. [PR #8](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/8) |
+| Documentação e integração contínua | O README passou a mostrar por onde começar e como verificar as entregas. O banco de testes passou a usar uma porta alocada pelo runner, corrigindo uma colisão na inicialização do PostgreSQL. [PR #9](https://github.com/figueiredolucas493-spec/univoz-portfolio/pull/9) |
 
 ## O que o projeto permite demonstrar
 

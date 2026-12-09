@@ -23,7 +23,7 @@ jobs:
           POSTGRES_DB: univoz
           POSTGRES_USER: univoz
           POSTGRES_PASSWORD: local-synthetic-ci
-        ports: ["55432:5432"]
+        ports: ["5432/tcp"]
         options: --health-cmd "pg_isready -U univoz" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,9 +35,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Configurar ambientes sintéticos
+        env:
+          CI_POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
         run: |
-          cat > .env <<'ENV'
-          DATABASE_URL=postgres://univoz:local-synthetic-ci@localhost:55432/univoz
+          cat > .env <<ENV
+          DATABASE_URL=postgres://univoz:local-synthetic-ci@localhost:${CI_POSTGRES_PORT}/univoz
           APP_ORIGIN=http://localhost:3000
           ALLOW_LOCAL_FIXTURES=1
           ENV
