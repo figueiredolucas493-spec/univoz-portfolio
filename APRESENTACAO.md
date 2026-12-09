@@ -54,6 +54,6 @@ Entre com o perfil escolhido. Para trocar de conta, use **Sair** no menu lateral
 3. **Admin local.** Em **Gestão de demandas**, abra uma manifestação do campus e mostre as opções de triagem e atendimento. A lista segue o vínculo do perfil com o campus.
 4. **Admin central.** Em **Visão geral**, combine período, campus, categoria e status. Use uma barra de categoria para aplicar e remover o filtro. Em **Relatórios**, mostre as opções de exportação. Finalize em **Administração** e **Auditoria**.
 
-O tema pode ser alternado na tela de acesso, na barra superior ou no perfil. Para apresentar a evolução do software, abra o mapa das branches ao lado da demonstração. [Histórico de desenvolvimento](docs/HISTORICO.md)
+O tema pode ser alternado na tela de acesso, na barra superior ou no perfil. Abra **Acessibilidade** ao lado do controle de tema para demonstrar ampliação do texto, contraste, espaçamento, redução de movimento e avisos por escrito. Consulte as etapas do projeto no [Histórico de desenvolvimento](docs/HISTORICO.md).
 
 Para registrar imagens atualizadas dos dois temas, rode as jornadas com `UNI_CAPTURE_SCREENSHOTS=1` depois de carregar a base de apresentação. [Como executar o Playwright](TESTING.md#navegador)

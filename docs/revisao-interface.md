@@ -12,6 +12,14 @@ Romero e colegas avaliaram protótipos sem revelar a autoria para 92 participant
 
 A revisão visual e os testes cobrem o aplicativo entregue. A análise de interface avalia clareza, originalidade e usabilidade. Padrões visuais isolados não comprovam autoria.
 
+## Painel de acessibilidade
+
+O ícone **Acessibilidade** aparece no acesso e na barra superior. O painel fica recolhido até ser aberto. As preferências de tamanho de texto, contraste, espaçamento e movimento ficam no navegador e podem ser restauradas. Os dois temas usam a mesma paleta semântica. A redução de movimento do sistema operacional também é respeitada. [Referência de personalização da Apple](https://www.apple.com/accessibility/) · [Estados de foco do GOV.UK Design System](https://design-system.service.gov.uk/accessibility/)
+
+O diálogo nativo limita o foco aos controles enquanto está aberto. Escape fecha o painel e devolve o foco ao botão que o abriu. O painel autenticado dá acesso aos avisos por escrito, e a barra exibe a contagem das notificações pendentes. As etapas da demanda continuam disponíveis em texto. [Padrão de diálogo do W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [Orientações para acessibilidade cognitiva](https://www.w3.org/TR/coga-usable/)
+
+O Playwright cobre navegação por teclado, ampliação, persistência, redução de movimento e abertura dos avisos. O axe verifica regras WCAG selecionadas no acesso, no formulário e no painel. A verificação automatizada cobre parte dos critérios de acessibilidade. [Testes de acessibilidade](../tests/browser/accessibility.spec.ts) · [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/)
+
 ## Verificação da entrega
 
 - A carga de 7 de dezembro de 2026 gerou 864 demandas de 7 de junho a 7 de dezembro de 2026. As nove localidades receberam registros. O painel central mostrou 805 demandas concluídas, 39 abertas em atraso e 526 avaliações no período.

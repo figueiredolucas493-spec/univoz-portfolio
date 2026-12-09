@@ -5,11 +5,13 @@ import { Bell,Building2,ClipboardList,Headphones,LayoutGrid,LogOut,Menu,Megaphon
 import { admin, labels,type SessionUser,type Notification } from './domain';
 import { Alert,api,ApiError,Brand,errorText,Skeleton,useResource } from './ui';
 import { animateSelection, ThemeToggle } from './appearance';
+import { AccessibilityControl } from './accessibility';
 import './palette.css';
 import './styles.css';
 import './select.css';
 import './login.css';
 import './motion.css';
+import './accessibility.css';
 const Announcements=lazy(async()=>({default:(await import('./settings')).Announcements}));
 const Help=lazy(async()=>({default:(await import('./settings')).Help}));
 const Notifications=lazy(async()=>({default:(await import('./settings')).Notifications}));
@@ -87,7 +89,7 @@ function Login({onLogin,expired}:{onLogin:()=>Promise<void>;expired:boolean}) {
       <img className="login-photo" src="/campus-univoz.webp" width="1100" height="733" alt="" fetchPriority="high"/>
     </section>
     <section className="login-side">
-      <div className="login-tools"><div className="login-mobile-brand"><Brand/></div><ThemeToggle withLabel/></div>
+      <div className="login-tools"><div className="login-mobile-brand"><Brand/></div><div className="login-actions"><AccessibilityControl/><ThemeToggle withLabel/></div></div>
       <div className="login-card">
       <h1>{reset?'Redefinir senha':recover?'Recuperar senha':'Acesse sua conta'}</h1>
       <p>{reset?'Escolha uma nova senha para o seu acesso.':recover?'Informe os dados vinculados à sua conta.':'Use o código da instituição e sua matrícula ou e-mail.'}</p>
@@ -155,12 +157,13 @@ function Shell({user,onLogout}:{user:SessionUser;onLogout:()=>Promise<void>}) {
         <form className="top-search" role="search" onSubmit={e=>{e.preventDefault();navigate('/demandas'+(search.trim()?'?q='+encodeURIComponent(search.trim()):''));setMenu(false);}}>
           <Search size={18}/><input id="global-search" aria-label="Buscar por assunto ou protocolo" placeholder="Buscar demanda ou protocolo" value={search} maxLength={120} onChange={e=>setSearch(e.target.value)}/><kbd>Ctrl K</kbd>
         </form>
+        <AccessibilityControl signedIn/>
         <ThemeToggle/>
-        <NavLink to="/notificacoes" className="icon-button top-notice" aria-label={unread?'Notificações, '+unread+' não lidas':'Notificações'}><Bell size={21}/>{unread>0 && <span/>}</NavLink>
+        <NavLink to="/notificacoes" className="icon-button top-notice" aria-label={unread?'Notificações, '+unread+' não lidas':'Notificações'}><Bell size={21}/>{unread>0 && <span aria-hidden="true">{unread>99?'99+':unread}</span>}</NavLink>
         <NavLink to="/perfil" className="profile-link" aria-label="Meu perfil"><span className="avatar">{initials}</span><span><strong>{user.name}</strong><small>{labels.role[user.role]}</small></span></NavLink>
       </header>
       {user.institution.endsWith('-demo') && <div className="demo-banner"><span/> Ambiente de demonstração · Dados sintéticos</div>}
-      <main id="main-content" className="content">
+      <main id="main-content" className="content" tabIndex={-1}>
         {exitError && <Alert>{exitError}</Alert>}
         <Suspense fallback={<Skeleton tall/>}><Routes>
           <Route path="/" element={<Dashboard user={user}/>}/>

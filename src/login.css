@@ -57,6 +57,7 @@
 .login-side {
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   padding: 1.5rem clamp(1.25rem, 4.6vw, 4.25rem) 2.5rem;
 }

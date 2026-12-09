@@ -57,6 +57,7 @@ export function Profile({user}:{user:SessionUser}) {
 
 export function Help({user}:{user:SessionUser}) {
   const faq = [
+    ['Como ajustar a acessibilidade?', 'Abra Acessibilidade na barra superior. Você pode ampliar o texto, reforçar o contraste, espaçar a leitura ou reduzir o movimento. As respostas e os avisos ficam disponíveis em Notificações e no histórico de cada demanda.'],
     ['Como registrar uma demanda?','Abra Nova demanda ou Nova solicitação, selecione a categoria e descreva a situação. Revise o conteúdo antes de enviar.'],
     ['Onde encontro o protocolo?', 'O número aparece na confirmação de envio e na lista de demandas do seu perfil. Use a busca para localizar um protocolo.'],
     ['Quem pode ver a minha manifestação?', 'Você pode ver as suas manifestações. O atendimento é feito por pessoas autorizadas para o seu campus e pela administração central da universidade.'],
