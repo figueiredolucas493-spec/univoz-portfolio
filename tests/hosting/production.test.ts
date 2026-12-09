@@ -36,10 +36,18 @@ test('servidor de publicação entrega navegação, arquivos e sessão HTTPS', {
 
     assert.match(html, /<link rel="icon" href="\/favicon-32\.png" type="image\/png" sizes="32x32"/);
     assert.match(html, /property="og:image:type" content="image\/jpeg"/);
-    const shareImage = await fetch(local+'/univoz-compartilhar.jpg');
+    const sharePage = await fetch(local+'/apresentacao');
+    assert.equal(sharePage.status,200);
+    const shareHtml = await sharePage.text();
+    assert.match(shareHtml,/property="og:url" content="(?:https:\/\/[^"/]+)?\/apresentacao"/);
+    assert.match(shareHtml,/property="og:image" content="(?:https:\/\/[^"/]+)?\/previa-univoz\.jpg"/);
+    assert.match(shareHtml,/name="twitter:image" content="(?:https:\/\/[^"/]+)?\/previa-univoz\.jpg"/);
+    const shareImage = await fetch(local+'/previa-univoz.jpg');
     assert.equal(shareImage.status,200);
     assert.equal(shareImage.headers.get('content-type'),'image/jpeg');
-    assert.equal(Buffer.from(await shareImage.arrayBuffer()).readUInt16BE(0),0xffd8);
+    const jpeg = Buffer.from(await shareImage.arrayBuffer());
+    assert.equal(jpeg.readUInt16BE(0),0xffd8);
+    assert.ok(jpeg.length < 150_000);
 
     const favicon = await fetch(local+'/favicon-32.png');
     assert.equal(favicon.status,200);

@@ -209,3 +209,14 @@ test('a marca carrega por até dois segundos e respeita movimento reduzido',asyn
     }
   }
 });
+
+
+test('o endereço de compartilhamento abre o acesso e encaminha a sessão ao painel',async ({page})=>{
+  await page.goto('/apresentacao');
+  await expect(page.getByRole('heading',{name:'Acesse sua conta'})).toBeVisible();
+  await page.getByRole('button',{name:'Admin central',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Visão geral'})).toBeVisible();
+  await page.goto('/apresentacao');
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading',{name:'Visão geral'})).toBeVisible();
+});
