@@ -36,18 +36,27 @@ test('servidor de publicação entrega navegação, arquivos e sessão HTTPS', {
 
     assert.match(html, /<link rel="icon" href="\/favicon-32\.png" type="image\/png" sizes="32x32"/);
     assert.match(html, /property="og:image:type" content="image\/jpeg"/);
-    const sharePage = await fetch(local+'/apresentacao');
+    const sharePage = await fetch(local+'/compartilhar.html',{
+      headers:{'user-agent':'WhatsApp/2.24.1.74 A'},
+      redirect:'error',
+    });
     assert.equal(sharePage.status,200);
+    assert.match(sharePage.headers.get('content-type') ?? '', /^text\/html\b/);
+    assert.equal(sharePage.headers.has('set-cookie'),false);
     const shareHtml = await sharePage.text();
-    assert.match(shareHtml,/property="og:url" content="(?:https:\/\/[^"/]+)?\/apresentacao"/);
-    assert.match(shareHtml,/property="og:image" content="(?:https:\/\/[^"/]+)?\/previa-univoz\.jpg"/);
-    assert.match(shareHtml,/name="twitter:image" content="(?:https:\/\/[^"/]+)?\/previa-univoz\.jpg"/);
-    const shareImage = await fetch(local+'/previa-univoz.jpg');
+    assert.equal(shareHtml,html);
+    assert.match(shareHtml,/property="og:url" content="(?:https:\/\/[^"/]+)?\/compartilhar\.html"/);
+    assert.match(shareHtml.slice(0,512),/property="og:title" content="UniVoz/);
+    assert.match(shareHtml.slice(0,512),/property="og:image" content="(?:https:\/\/[^"/]+)?\/univoz-compartilhar\.jpg"/);
+    assert.match(shareHtml,/name="twitter:image" content="(?:https:\/\/[^"/]+)?\/univoz-compartilhar\.jpg"/);
+    assert.match(shareHtml,/rel="image_src" href="(?:https:\/\/[^"/]+)?\/univoz-compartilhar\.jpg"/);
+    const shareImage = await fetch(local+'/univoz-compartilhar.jpg',{redirect:'error'});
     assert.equal(shareImage.status,200);
     assert.equal(shareImage.headers.get('content-type'),'image/jpeg');
     const jpeg = Buffer.from(await shareImage.arrayBuffer());
     assert.equal(jpeg.readUInt16BE(0),0xffd8);
-    assert.ok(jpeg.length < 150_000);
+    assert.equal(jpeg.readUInt16BE(jpeg.length-2),0xffd9);
+    assert.ok(jpeg.length < 65_536);
 
     const favicon = await fetch(local+'/favicon-32.png');
     assert.equal(favicon.status,200);

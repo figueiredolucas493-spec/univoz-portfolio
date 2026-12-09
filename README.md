@@ -4,7 +4,7 @@
 
 O UniVoz reúne o registro, o atendimento e o acompanhamento de manifestações universitárias. Estudantes e docentes recebem um protocolo. A administração local atende as demandas do campus. A administração central acompanha prazos e indicadores da instituição.
 
-**[Abrir a demonstração](https://univoz-portfolio.vercel.app/apresentacao)** · [Roteiro com os quatro perfis](APRESENTACAO.md) · [Histórico de desenvolvimento](docs/HISTORICO.md)
+**[Abrir a demonstração](https://univoz-portfolio.vercel.app/compartilhar.html)** · [Roteiro com os quatro perfis](APRESENTACAO.md) · [Histórico de desenvolvimento](docs/HISTORICO.md)
 
 A demonstração usa 864 demandas sintéticas distribuídas por seis meses. A estrutura toma como referência oito campi e a Unidade Acadêmica de Sousa da UEPB. O ambiente publicado é temporário. O roteiro local permite recriar o cenário com PostgreSQL.
 

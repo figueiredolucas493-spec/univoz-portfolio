@@ -13,11 +13,19 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       {
-        name: 'univoz-share-image',
+        name: 'univoz-share-page',
         transformIndexHtml(html) {
           return shareOrigin
-            ? html.replace(/content="\/(apresentacao|previa-univoz\.jpg)"/g, `content="${shareOrigin}/$1"`)
+            ? html.replace(/(content|href)="\/(compartilhar\.html|univoz-compartilhar\.jpg)"/g, `$1="${shareOrigin}/$2"`)
             : html;
+        },
+        generateBundle: {
+          order: 'post',
+          handler(_options, bundle) {
+            const index = bundle['index.html'];
+            if (index?.type !== 'asset') throw new Error('O HTML do UniVoz não foi gerado.');
+            this.emitFile({ type: 'asset', fileName: 'compartilhar.html', source: index.source });
+          },
         },
       },
     ],
