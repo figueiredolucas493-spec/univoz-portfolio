@@ -79,7 +79,8 @@ export function animateSelection(event: Event) {
   const control = event.target;
   const isField = control instanceof HTMLSelectElement ||
     (control instanceof HTMLInputElement && (control.type === 'checkbox' || control.type === 'radio'));
-  if (!isField || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!isField || control.closest('dialog') || document.documentElement.hasAttribute('data-a11y-motion') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const halo = getComputedStyle(control).getPropertyValue('--focus-halo').trim();
   control.animate?.([

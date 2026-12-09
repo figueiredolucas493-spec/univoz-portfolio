@@ -80,7 +80,7 @@ textarea{resize:vertical;min-height:65px}
 .top-search input:not([type=checkbox]){border:0;background:transparent;min-height:34px;padding:0;outline:none;font-size:.84rem}
 .top-search:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--focus-halo)}
 kbd{border:1px solid var(--outline);border-radius:5px;background:var(--raised);padding:1px 5px;color:var(--muted);font:650 .68rem var(--font-body);white-space:nowrap}
-.top-notice span{position:absolute;height:7px;width:7px;background:#0db29a;border-radius:100%;right:9px;top:7px;box-shadow:0 0 0 2px var(--paper)}
+.top-notice span{position:absolute;inset:1px 0 auto auto;min-width:1.1rem;padding:.02rem .2rem;border:1px solid var(--paper);border-radius:1rem;background:var(--link);color:var(--paper);font-size:.66rem;font-weight:800;line-height:1.25;text-align:center}
 .profile-link{display:flex;align-items:center;gap:.55rem;flex-shrink:0;padding-left:.8rem;border-left:1px solid var(--outline)}
 .profile-link strong,.profile-link small{display:block;line-height:1.25}
 .profile-link strong{font-size:.85rem}
