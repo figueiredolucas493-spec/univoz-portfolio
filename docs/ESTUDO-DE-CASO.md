@@ -1,6 +1,6 @@
 # Estudo de caso do UniVoz
 
-Estudantes e docentes precisam acompanhar manifestações registradas em diferentes unidades. A equipe de ouvidoria precisa encaminhar os casos e responder com prazo e histórico. O UniVoz modela esse fluxo em um projeto de portfólio com dados sintéticos.
+O UniVoz foi desenvolvido e apresentado em equipe na disciplina **Tecnologia, Ciência e Sociedade (TCS)**. Estudantes e docentes precisam acompanhar manifestações registradas em diferentes unidades. A equipe de ouvidoria precisa encaminhar os casos e responder com prazo e histórico. O UniVoz modela esse fluxo com dados sintéticos. [Case study in English](CASE-STUDY.md) · [Capturas da interface](WALKTHROUGH.md)
 
 | Situação | Decisão | Onde verificar |
 | --- | --- | --- |
