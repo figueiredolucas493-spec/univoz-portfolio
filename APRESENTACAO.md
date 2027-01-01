@@ -10,6 +10,15 @@ São 864 demandas registradas nos seis meses anteriores à carga, 28 contas, 16 
 
 Execute a carga na pasta do projeto, com Node.js 22.12 ou superior. Use a URL do mesmo banco escolhido para a apresentação. A carga usa uma transação, cria somente a organização de demonstração e preserva os demais cadastros. Uma segunda execução reconhece a organização já criada e preserva seus dados.
 
+Com o banco local preparado pelo [README](README.md#run-locally), execute no Bash:
+
+```bash
+read -rsp 'Defina uma senha de demonstração de 16 a 128 caracteres: ' senha_demo
+printf '\n'
+UNI_LOAD_PRESENTATION=1 UNI_PRESENTATION_PASSWORD="$senha_demo" npm run db:seed:presentation
+unset senha_demo
+```
+
 No PowerShell:
 
 ```powershell
@@ -36,7 +45,7 @@ Antes de rodar o bloco, guarde a senha em um lugar seguro. A configuração da N
 
 ## Entrar e apresentar
 
-Abra a demonstração publicada e escolha um dos botões em **Perfis de demonstração**. O atalho preenche a instituição e o e-mail. Em uma instalação própria, preencha **Instituição** com `uepb-apresentacao-demo` e use a senha definida ao carregar a base. [Demonstração na Vercel](https://univoz-portfolio.vercel.app/compartilhar.html)
+Abra a instância local depois de carregar a base de apresentação. Preencha **Instituição** com `uepb-apresentacao-demo` e use a senha definida ao carregar a base. Se a instância estiver configurada com `UNI_PRESENTATION_SHORTCUTS=1`, um botão em **Perfis de demonstração** preenche a instituição e o e-mail. [Instruções locais](README.md#run-locally) · [Capturas para apresentação](docs/WALKTHROUGH.md)
 
 | Perfil | E-mail |
 | --- | --- |

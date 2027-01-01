@@ -1,6 +1,6 @@
 # Histórico de desenvolvimento
 
-O UniVoz é um projeto de portfólio sobre ouvidoria universitária. A estrutura de campi usa a UEPB como referência, e as demandas, contas e avaliações da apresentação são sintéticas. [Escopo implementado](../IMPLEMENTATION_STATUS.md)
+O UniVoz é um projeto de ouvidoria universitária desenvolvido e apresentado em equipe na disciplina **Tecnologia, Ciência e Sociedade (TCS)**. A estrutura de campi usa a UEPB como referência, e as demandas, contas e avaliações da apresentação são sintéticas. [Escopo implementado](../IMPLEMENTATION_STATUS.md)
 
 ## Da primeira versão à demonstração
 
@@ -26,6 +26,10 @@ A [branch principal](https://github.com/figueiredolucas493-spec/univoz-portfolio
 | [`feat/painel-acessibilidade`](https://github.com/figueiredolucas493-spec/univoz-portfolio/tree/feat/painel-acessibilidade) | Adicionou preferências de leitura ao acesso e à barra do sistema, com avisos escritos, estados de foco e contraste ajustável. | [Decisões de interface](revisao-interface.md#painel-de-acessibilidade) · [Testes de acessibilidade](../tests/browser/accessibility.spec.ts) |
 
 No GitHub, abra **Files changed** em um PR para acompanhar as alterações e **Checks** para consultar as verificações. Para seguir a ordem de integração no terminal, use `git log --first-parent --oneline origin/main`.
+
+## Arquivo da entrega acadêmica
+
+O código, as migrações e os dados sintéticos ficam disponíveis para reproduzir a demonstração em um computador local. O estudo de caso em inglês resume as escolhas técnicas e a galeria registra as telas do aplicativo. [Download e instruções](../README.md) · [Case study](CASE-STUDY.md) · [Galeria](WALKTHROUGH.md) · [Índice de documentos](README.md)
 
 ## O que o projeto permite demonstrar
 

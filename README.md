@@ -1,25 +1,29 @@
 # UniVoz
 
-[![CI](https://github.com/figueiredolucas493-spec/univoz-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/figueiredolucas493-spec/univoz-portfolio/actions/workflows/ci.yml)
+A university ombuds platform built for the **Tecnologia, Ciência e Sociedade (TCS)** course. Our team presented how students and faculty can submit requests, track responses by protocol, and see each step of the process. Campus staff triage cases within their scope, and central administrators monitor deadlines and trends across the university.
 
-O UniVoz reúne o registro, o atendimento e o acompanhamento de manifestações universitárias. Estudantes e docentes recebem um protocolo. A administração local atende as demandas do campus. A administração central acompanha prazos e indicadores da instituição.
+**[Download source ZIP](https://github.com/figueiredolucas493-spec/univoz-portfolio/archive/refs/heads/main.zip)** · [Version 0.2.0](https://github.com/figueiredolucas493-spec/univoz-portfolio/releases/tag/v0.2.0) · [Case study](docs/CASE-STUDY.md) · [Screenshots](docs/WALKTHROUGH.md) · [Documentation](docs/README.md)
 
-**[Abrir a demonstração](https://univoz-portfolio.vercel.app/compartilhar.html)** · [Roteiro com os quatro perfis](APRESENTACAO.md#entrar-e-apresentar) · [Histórico das entregas e branches](docs/HISTORICO.md)
+![UniVoz logo next to an illustration of a university campus](public/previa-univoz.jpg)
 
-A demonstração usa 864 demandas sintéticas distribuídas por seis meses. A estrutura toma como referência oito campi e a Unidade Acadêmica de Sousa da UEPB. O ambiente publicado é temporário. O roteiro local permite recriar o cenário com PostgreSQL.
+## What the team built
 
-![Marca UniVoz ao lado de uma ilustração de campus universitário](public/previa-univoz.jpg)
+- **Role-based access.** The API scopes PostgreSQL queries to the user's university, campus, or own requests. [Access rules](server/scope.ts) · [Integration tests](tests/api.test.ts)
+- **Reliable intake and follow-up.** Submission creates the request, timeline, and notifications in one transaction. An idempotency key helps prevent duplicate submissions after retries. [Workflow code](server/demands.ts)
+- **Accessible interface and reporting.** Keyboard controls, text scaling, contrast and motion settings support the Portuguese interface. Dashboards and exports share the same filters. [Accessibility tests](tests/browser/accessibility.spec.ts) · [Reporting code](server/report.ts)
 
-## Executar localmente
+The React and TypeScript frontend shares an origin with a Node.js API backed by PostgreSQL. The source includes database migrations and synthetic fixtures. The optional presentation dataset models six months of activity across eight campuses and the Sousa academic unit, using the UEPB campus structure as a reference.
 
-Use Node.js 22.12 ou superior e Docker com Compose.
+## Run locally
+
+Use Node.js 22.12 or later and Docker with Compose. Extract the ZIP, or clone the repository, then open the project folder.
 
 ```bash
 npm ci
 cp .env.example .env
 ```
 
-No PowerShell, use `Copy-Item .env.example .env`. No arquivo `.env`, substitua a senha do PostgreSQL em `POSTGRES_PASSWORD` e em `DATABASE_URL`. Defina `ALLOW_LOCAL_FIXTURES=1` para habilitar o acesso com os perfis locais.
+On PowerShell, use `Copy-Item .env.example .env`. In `.env`, replace the example database password in `POSTGRES_PASSWORD` and `DATABASE_URL` with the same local password. Set `ALLOW_LOCAL_FIXTURES=1` to enable the local demonstration accounts.
 
 ```bash
 docker compose up -d --wait
@@ -28,21 +32,14 @@ npm run db:seed
 npm run dev
 ```
 
-Abra o servidor local e escolha um perfil em **Explorar demonstração**. [localhost:3000](http://localhost:3000)
+Open the app and choose a role under **Explorar demonstração**. The starter data is enough to try all four roles. Follow the presentation guide to load 864 synthetic requests for a fuller walkthrough. [Local app](http://localhost:3000) · [Presentation guide](APRESENTACAO.md)
 
-## Decisões de engenharia
+## Evidence and project history
 
-A interface em React e a API em TypeScript usam a mesma origem. No PostgreSQL, as consultas restringem a universidade, o campus ou o solicitante conforme o vínculo da sessão. O registro de um protocolo reúne a demanda, o histórico e as notificações em uma transação. O painel e os relatórios compartilham os filtros e as regras de cálculo. [Escopo e decisões verificáveis](docs/ESTUDO-DE-CASO.md) · [Arquitetura](ARCHITECTURE.md) · [Modelo de dados](DATABASE.md) · [API](API.md)
+GitHub Actions checks lint, the TypeScript/Vite build, API behavior with PostgreSQL, hosting adapters, independent metrics, and browser journeys with Playwright. [CI](https://github.com/figueiredolucas493-spec/univoz-portfolio/actions/workflows/ci.yml) · [Test instructions](TESTING.md) · [Audit](AUDIT_REPORT.md)
 
-| Camada | Onde começar |
-| --- | --- |
-| Interface e jornadas | [React](src/main.tsx) e [testes no navegador](tests/browser) |
-| Triagem e autorização | [API](server/api.ts) e [escopo de acesso](server/scope.ts) |
-| Protocolo e histórico | [Regras de atendimento](server/demands.ts) e [migrações PostgreSQL](db) |
-| Painel e relatórios | [Indicadores](server/analytics.ts) e [cálculo de referência](scripts/reference_metrics.py) |
+The delivery history links branches and pull requests for the demo dataset, interface, hosting, reporting scope, and accessibility work. [Development history](docs/HISTORICO.md) · [Architecture](ARCHITECTURE.md) · [API](API.md) · [Database](DATABASE.md)
 
-## Verificação
+## Sobre o projeto
 
-A CI executa lint, build, testes de API com PostgreSQL, cálculo de referência em Python e jornadas em Chromium. Para repetir as verificações, prepare os bancos locais descritos no guia. [Execução de testes](TESTING.md) · [Histórico da auditoria](AUDIT_REPORT.md) · [Como contribuir](CONTRIBUTING.md)
-
-A demonstração registra manifestações identificadas e usa dados sintéticos. O uso institucional requer homologação das regras de acesso e retenção, dos serviços de e-mail e anexos e da operação de backups. [Escopo implementado](IMPLEMENTATION_STATUS.md) · [Segurança](SECURITY.md) · [Implantação](DEPLOYMENT.md)
+O UniVoz é um projeto acadêmico em equipe da disciplina **Tecnologia, Ciência e Sociedade (TCS)**. A plataforma reúne o registro e o acompanhamento de manifestações por estudantes e docentes, a triagem por campus e os indicadores da administração central. O cenário de demonstração usa dados sintéticos e pode ser reproduzido localmente. [Roteiro em português](APRESENTACAO.md) · [Estudo de caso em português](docs/ESTUDO-DE-CASO.md) · [Índice de documentos](docs/README.md)

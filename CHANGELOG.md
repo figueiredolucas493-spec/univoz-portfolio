@@ -6,6 +6,9 @@
 - Seletores com estados visuais e transições, usando controles nativos compatíveis com teclado.
 - Tema claro e escuro com preferência persistente no navegador.
 - Base de apresentação com 864 demandas sintéticas de seis meses, oito campi da UEPB e a Unidade Acadêmica de Sousa.
+- Painel de acessibilidade com ajuste de texto, contraste, espaçamento, movimento e atalho para notificações escritas.
+- Adaptador de publicação na Vercel, cartão de compartilhamento estático e testes de regressão de hospedagem e interface.
+- Roteiro local de apresentação, galeria com dados sintéticos e estudo de caso em inglês. [Índice de documentos](docs/README.md)
 
 ## 0.1.0
 
